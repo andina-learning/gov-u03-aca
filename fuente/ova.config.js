@@ -74,10 +74,9 @@ module.exports = {
         { titulo: 'Método ATAM (<i>Architecture Tradeoff Analysis Method</i>) del SEI', ancla: 'tema2-1' },
         { titulo: 'arc42, C4 <i>model</i> e ISO/IEC/IEEE 42010 para documentación de arquitectura', ancla: 'tema2-2' },
       ] },
-    /* «software» va en cursiva en el Word y en todo el curso (arquitecto, 2026-11-29). Aquí va sin <i>:
-       el motor pinta el título de un tema en la pestaña del navegador y en dos avisos emergentes, donde
-       la marca saldría a la vista. La cursiva va en el <h1> de tema3.html. Pendiente de motor. */
-    { id: 'tema3',        titulo: 'Formulación del problema de investigación en arquitectura de software',                  tipo: 'tema',
+    /* «software» va en cursiva en el Word y en todo el curso (arquitecto, 2026-11-29). Va con <i>, como los
+       subtemas: el motor ya quita la marca en la pestaña del navegador y en los avisos emergentes (sinEtiquetas). */
+    { id: 'tema3',        titulo: 'Formulación del problema de investigación en arquitectura de <i>software</i>',                  tipo: 'tema',
       secciones: [
         { titulo: 'Delimitación del objeto de investigación', ancla: 'tema3-1' },
         { titulo: 'Marco teórico preliminar con perspectiva industrial', ancla: 'tema3-2' },
