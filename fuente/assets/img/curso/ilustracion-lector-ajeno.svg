@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img"
+     aria-label="A la izquierda, dentro de un recinto de borde punteado, dos personas del equipo junto a su tablero con un diagrama de cajas y flechas. Una de ellas tiende hacia fuera del recinto una hoja amarilla con ese mismo diagrama. Afuera, cuatro personas la esperan de pie: la primera la recibe y las otras tres miran hacia ella.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · gov-u03-aca · tema 2 (apertura, después del párrafo que abre)
+       Concepto (DI, P371): «describir la arquitectura de manera que un lector ajeno ―un auditor, un cliente, un
+       investigador, el jurado de una tesis― pueda entenderla y compararla».
+       El recinto punteado: «Los mecanismos del tema anterior son internos: el equipo decide qué registra y qué verifica».
+       No dibuja la norma, arc42 ni C4 (Figura 1 del diseñador). Guion en insumos/ILUSTRACIONES.md.
+       Único amarillo: la hoja que sale del equipo. Sin texto. -->
+  <defs>
+    <linearGradient id="ilu-lector-ajeno-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <clipPath id="ilu-lector-ajeno-corte"><rect width="1200" height="400" rx="18"/></clipPath>
+    <filter id="ilu-lector-ajeno-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#ilu-lector-ajeno-corte)">
+    <rect width="1200" height="400" fill="url(#ilu-lector-ajeno-fondo)"/>
+    <circle cx="600" cy="120" r="210" fill="#FFFFFF" opacity=".5"/>
+
+    <!-- ══ Lo interno: el recinto del equipo ══ -->
+    <rect x="48" y="36" width="500" height="308" rx="26" fill="#FFFFFF" opacity=".55"/>
+    <rect x="48" y="36" width="500" height="308" rx="26" fill="none" stroke="#3A93D0" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 12"/>
+    <!-- el tablero del equipo -->
+    <rect x="84" y="70" width="210" height="150" rx="12" fill="#FFFFFF" stroke="#00417B" stroke-width="3" filter="url(#ilu-lector-ajeno-sombra)"/>
+    <g fill="#E8EDF5" stroke="#00417B" stroke-width="3">
+      <rect x="104" y="90" width="64" height="36" rx="7"/>
+      <rect x="210" y="90" width="64" height="36" rx="7"/>
+    </g>
+    <rect x="157" y="164" width="64" height="36" rx="7" fill="#3A93D0"/>
+    <g fill="none" stroke="#00417B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="168" y1="108" x2="210" y2="108"/>
+      <line x1="136" y1="126" x2="172" y2="164"/>
+      <line x1="242" y1="126" x2="206" y2="164"/>
+    </g>
+
+    <!-- ══ El equipo ══ -->
+    <circle cx="360" cy="206" r="22" fill="#FFFFFF" stroke="#3A93D0" stroke-width="6"/>
+    <path d="M338 204A22 22 0 0 1 380 192Q366 200 338 204Z" fill="#3A93D0" transform="scale(-1 1) translate(-720 0)"/>
+    <path d="M328 330V262Q328 234 360 234Q392 234 392 262V330Z" fill="#3A93D0"/>
+    <circle cx="456" cy="206" r="22" fill="#FFFFFF" stroke="#00417B" stroke-width="6"/>
+    <path d="M434 204A22 22 0 0 1 476 192Q462 200 434 204Z" fill="#00417B" transform="scale(-1 1) translate(-912 0)"/>
+    <path d="M424 330V262Q424 234 456 234Q488 234 488 262V330Z" fill="#00417B"/>
+    <path d="M482 256L566 214" stroke="#00417B" stroke-width="13" stroke-linecap="round"/>
+
+    <!-- ══ Los lectores ajenos: un auditor, un cliente, un investigador, el jurado de una tesis ══ -->
+    <circle cx="744" cy="206" r="22" fill="#FFFFFF" stroke="#1C4578" stroke-width="6"/>
+    <path d="M722 204A22 22 0 0 1 764 192Q750 200 722 204Z" fill="#1C4578"/>
+    <path d="M712 330V262Q712 234 744 234Q776 234 776 262V330Z" fill="#1C4578"/>
+    <path d="M720 256L650 214" stroke="#1C4578" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="850" cy="206" r="22" fill="#FFFFFF" stroke="#3A93D0" stroke-width="6"/>
+    <path d="M828 204A22 22 0 0 1 870 192Q856 200 828 204Z" fill="#3A93D0"/>
+    <path d="M818 330V262Q818 234 850 234Q882 234 882 262V330Z" fill="#3A93D0"/>
+    <circle cx="956" cy="206" r="22" fill="#FFFFFF" stroke="#5BA3BD" stroke-width="6"/>
+    <path d="M934 204A22 22 0 0 1 976 192Q962 200 934 204Z" fill="#5BA3BD"/>
+    <path d="M924 330V262Q924 234 956 234Q988 234 988 262V330Z" fill="#5BA3BD"/>
+    <circle cx="1062" cy="206" r="22" fill="#FFFFFF" stroke="#00417B" stroke-width="6"/>
+    <path d="M1040 204A22 22 0 0 1 1082 192Q1068 200 1040 204Z" fill="#00417B"/>
+    <path d="M1030 330V262Q1030 234 1062 234Q1094 234 1094 262V330Z" fill="#00417B"/>
+
+    <!-- ══ El suelo ══ -->
+    <rect x="0" y="330" width="1200" height="70" fill="#B5E3EF" opacity=".35"/>
+    <rect x="48" y="328" width="1104" height="5" rx="2.5" fill="#1C4578" opacity=".35"/>
+
+    <!-- ══ La descripción que sale del equipo: ÚNICO AMARILLO ══ -->
+    <g transform="rotate(-5 608 196)" filter="url(#ilu-lector-ajeno-sombra)">
+      <rect x="566" y="140" width="84" height="108" rx="7" fill="#F0B443"/>
+    </g>
+    <g transform="rotate(-5 608 196)">
+      <g fill="none" stroke="#132B41" stroke-width="3" opacity=".6" stroke-linecap="round">
+        <rect x="578" y="154" width="24" height="16" rx="3"/>
+        <rect x="614" y="154" width="24" height="16" rx="3"/>
+        <rect x="596" y="190" width="24" height="16" rx="3"/>
+        <line x1="602" y1="162" x2="614" y2="162"/>
+        <line x1="590" y1="170" x2="602" y2="190"/>
+        <line x1="626" y1="170" x2="614" y2="190"/>
+      </g>
+      <g fill="#132B41" opacity=".5">
+        <rect x="578" y="218" width="60" height="6" rx="3"/>
+        <rect x="578" y="231" width="44" height="6" rx="3"/>
+      </g>
+    </g>
+  </g>
+</svg>

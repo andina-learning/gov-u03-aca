@@ -1,0 +1,678 @@
+      <header class="ova-screen__head" data-reveal>
+        <!-- Eyebrow: el numeral del tema; título: el del DI (Heading 2), con el numeral en el eyebrow (INSTITUCION §2).
+             «software» en cursiva (así viene en el Word; y decisión del arquitecto: «software» siempre en cursiva).
+             Sin lead: este DI no trae propósito del tema; el primer párrafo va como cuerpo (como los temas 1 y 2). -->
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Formulación del problema de investigación en arquitectura de <em>software</em></h1>
+      </header>
+
+      <!-- Párrafo de apertura, literal: termina en dos puntos y abre el banner. La raya del Word es «―» (U+2015): va
+           tal cual en toda la pantalla. -->
+      <p data-reveal>Hasta aquí usted ha razonado como arquitecto: ante una tensión, decide. El movimiento que este tema propone es distinto y cuesta más de lo que parece:</p>
+
+      <!-- Banner · fondo claro (catálogo): la negrilla es la parte que se enciende. -->
+      <div class="ova-banner ova-banner--claro" data-reveal>
+        <p class="ova-banner__frase">Ante una tensión, <strong>preguntar qué no se sabe</strong>.</p>
+      </div>
+
+      <p data-reveal>Conviene volver al caso. En Andes Travel, el equipo abandonó la práctica de registrar decisiones a los nueve meses. Como arquitecto, usted ya sabe qué hacer: definir quién escribe, cuándo y bajo qué criterio, y acercar los registros al flujo de trabajo. Pero observe la pregunta que queda en pie: <strong>por qué</strong> se abandonó. Y si lo que usted diseñe funciona, ¿funcionará también en la cooperativa cafetalera, en la clínica, en la entidad pública? Esa segunda pregunta ya no es de consultoría. Es de investigación, y responderla produce conocimiento que otras organizaciones pueden usar.</p>
+      <!-- Ilustración «Por qué se abandonó» (ilustrador; arquitecto, 2026-11-29). EDITORIAL: el dibujo, el pie y el texto
+           alterno. Guion en insumos/ILUSTRACIONES.md. -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-por-que-se-abandono.svg" alt="Nueve hojas de registro de decisiones cuelgan en fila de un riel. Después de la novena, el riel sigue con dos pinzas vacías y el contorno punteado de las hojas que faltan. A la derecha, una persona señala el primer hueco y, en su globo, hay un signo de interrogación amarillo." />
+        <figcaption>En Andes Travel, los registros de decisiones se interrumpen a los nueve meses; ante ese hueco, el movimiento de este tema no es colgar uno más sino preguntar por qué se abandonó la práctica.</figcaption>
+      </figure>
+
+      <section class="ua-seccion" id="tema3-1" data-reveal>
+        <h2 class="ua-seccion__titulo">3.1 Delimitación del objeto de investigación</h2>
+      </section>
+
+      <p data-reveal>Conviene empezar por la distinción que ordena todo el tema.</p>
+
+      <!-- Comparativo (catálogo), neutro. «Título:» no se muestra. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Problema de práctica y problema de investigación</strong></h3>
+      <div class="ova-vs" data-reveal>
+        <div class="ova-vs__card">
+          <span class="ova-vs__card-tag"><strong>Problema de práctica</strong></span>
+          <p>Es una dificultad concreta que una organización necesita resolver; se resuelve una vez, para ese caso, y el criterio de éxito es que la dificultad desaparezca.</p>
+        </div>
+        <div class="ova-vs__divider">VS</div>
+        <div class="ova-vs__card ova-vs__card--alt">
+          <span class="ova-vs__card-tag"><strong>Problema de investigación</strong></span>
+          <p>Es una pregunta sobre un fenómeno cuya respuesta no está disponible en el cuerpo de conocimiento existente; se responde mediante un diseño metodológico, y el criterio de éxito es que la respuesta sea válida, esté fundamentada en evidencia y resulte transferible más allá del caso estudiado.</p>
+        </div>
+      </div>
+
+      <p data-reveal>Los dos se relacionan, y esa relación es precisamente lo que caracteriza a la <strong>investigación aplicada</strong> en ingeniería de <em>software</em>: se parte de un problema real de la práctica, pero el producto no es solo la solución sino el conocimiento sobre en qué condiciones esa clase de solución funciona. Esa formulación tiene un nombre reconocido en la disciplina: las investigaciones en ingeniería de <em>software</em> pueden leerse como pares problema-solución de los que se extrae una regla tecnológica, es decir, un enunciado del tipo «para lograr el efecto E en el contexto C, aplíquese la intervención I», que es lo que otros profesionales podrán reutilizar (Engström et al., 2020).</p>
+
+      <!-- ÚNICO CAMBIO DE PALABRAS FRENTE AL WORD: el Word dice «seis preguntas»; son cinco (los cinco puntos y la
+           infografía). Decisión del arquitecto, 2026-11-29 (le confirmaron que son cinco). verificar-di.py lo marca:
+           es esperado. -->
+      <p data-reveal>Delimitar el objeto consiste en responder con precisión cinco preguntas.</p>
+
+      <!-- Imagen con puntos interactivos (hotspots) (catálogo) · 01_inf del diseñador, tal como llegó. Cada punto va
+           sobre su número dibujado («Punto N», «Elemento:» y «Texto emergente:» no se muestran; «Vincular…» y el
+           enlace de Drive tampoco). Texto alternativo literal de Accesibilidad_imagenes.docx. El «Elemento» de cada
+           punto es el título del globo (la pieza lo pone en negrilla); «período» y «periodo» van como vienen.
+           Llamado: «Instrucción:» del Word.
+           DISEÑO: en celular la infografía se ve centrada y sin deslizar, recortada a su franja central
+           (ova-hotspots--centrada, ova:extras; como gov-u02-sub tema2). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Preguntas para delimitar el objeto de investigación</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Pase el cursor sobre cada punto para conocer su contenido.</p>
+      <div class="ova-hotspots ova-hotspots--figura ova-hotspots--centrada" data-reveal>
+        <div class="ova-hotspots__img">
+          <img src="assets/img/curso/01_inf_arquitecturaeingenieriadesoftware.webp" alt="Infografía circular sobre las preguntas para delimitar el objeto de investigación, organizada en cinco aspectos clave: qué fenómeno investigar, en qué entidades, en qué contexto y período, con qué constructos y bajo qué alcance y limitaciones." />
+          <div class="ova-hotspot" style="left:50.6%; top:27.8%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">1</div><div class="ova-hotspot__tooltip"><strong>¿Qué fenómeno?</strong> Qué fenómeno se estudia: no «la arquitectura» sino, por ejemplo, la continuidad de la práctica de registro de decisiones.</div></div>
+          <div class="ova-hotspot" style="left:68.9%; top:40.8%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">2</div><div class="ova-hotspot__tooltip"><strong>¿En qué entidades?</strong> En qué entidades se observa: la unidad de análisis, que puede ser un equipo, un proyecto, un sistema, un repositorio o una decisión individual.</div></div>
+          <div class="ova-hotspot" style="left:68.7%; top:81.3%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">3</div><div class="ova-hotspot__tooltip"><strong>¿En qué contexto y período?</strong> En qué contexto: sector, tamaño de organización, región, tipo de sistema. Durante qué periodo.</div></div>
+          <div class="ova-hotspot" style="left:32.2%; top:81.9%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">4</div><div class="ova-hotspot__tooltip"><strong>¿Con qué constructos?</strong> Con qué constructos: los conceptos que se medirán u observarán, definidos de modo que dos investigadores los identifiquen igual.</div></div>
+          <div class="ova-hotspot" style="left:32.3%; top:40.7%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">5</div><div class="ova-hotspot__tooltip"><strong>¿Bajo qué alcance y limitaciones?</strong> Y bajo qué alcance y limitaciones: qué queda deliberadamente fuera.</div></div>
+        </div>
+      </div>
+
+      <!-- Etiquetas en línea del Word sin rótulo rojo («Importante. », «Ejercicio desarrollado.», «Situación.»,
+           «Procedimiento.», «Criterio de aceptación.», «Error frecuente.», «Introducción.», «Alternativa escrita en
+           español.», «Actividad de aplicación.»): párrafo con su negrilla, sin recuadro (arquitecto, 2026-11-25, como
+           el tema 1). -->
+      <p data-reveal><strong>Importante. </strong>Es importante considerar que <strong>la unidad de análisis es la decisión que determina todo el diseño posterior</strong>, y sin embargo es la que los estudiantes de maestría omiten con más frecuencia. Observe la diferencia entre estas dos formulaciones aparentemente equivalentes: «estudiar la adopción de registros de decisión en empresas de <em>software</em> de Cusco» y «estudiar la continuidad de la práctica de registro de decisiones en equipos de desarrollo de empresas de <em>software</em> de Cusco durante los doce meses posteriores a su adopción». La primera no dice qué se cuenta ni sobre qué se afirma algo; la segunda fija que la unidad es el equipo, el periodo es de doce meses y el fenómeno es la continuidad, no la adopción inicial. Con la segunda se puede decidir cuántos casos hacen falta, qué datos recolectar y qué afirmación será legítima al final; con la primera no puede decidirse nada.</p>
+      <p data-reveal>Una vez delimitado el objeto, corresponde elegir la <strong>estrategia de investigación</strong>, y conviene hacerlo con un marco que ordene las opciones. Stol y Fitzgerald (2018) proponen para la ingeniería de <em>software</em> un marco que denominan ABC, adoptado de las ciencias sociales, que organiza ocho estrategias arquetípicas de investigación a lo largo de dos dimensiones: el grado de obtrusividad del investigador sobre el escenario estudiado y el nivel de generalización que se persigue. Las siglas nombran las tres aspiraciones que toda investigación quisiera satisfacer simultáneamente: generalización sobre los <strong>actores</strong> (A), medición precisa de su <strong>comportamiento</strong> (B, por <em>behavior</em>) y realismo del <strong>contexto</strong> (C).</p>
+      <p data-reveal>El aporte práctico de ese marco es una advertencia que conviene interiorizar antes de elegir método.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo) · «Dato con evidencia». Icono de la Nota del Word (gráfico de
+           barras). EDITORIAL · el icono mdi concreto. Un solo párrafo, como viene en el Word; la «Fuente:» cierra el
+           bloque. -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:chart-bar"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Dato con evidencia</strong></h4>
+            <p>El siguiente dato permite dimensionar por qué ninguna estrategia de investigación es superior a las demás. Stol y Fitzgerald (2018), en su artículo publicado en <em>ACM Transactions on Software Engineering and Methodology</em>, muestran que las ocho estrategias arquetípicas que identifican no pueden maximizar de manera simultánea la generalización sobre los actores, la precisión de la medición del comportamiento y el realismo del contexto: privilegiar una de las tres aspiraciones obliga a ceder en alguna de las otras. Los autores observan además que la investigación es a veces criticada por características que son inherentes a la estrategia elegida ―por ejemplo, reprochar a un estudio de campo su falta de control experimental, o a un experimento de laboratorio su falta de realismo―. La lectura profesional para su trabajo de maestría es doble. Primera: al elegir estrategia, usted está eligiendo qué va a ceder, y ese sacrificio debe declararse como limitación y no ocultarse. Segunda: la pregunta correcta no es «¿qué método es más riguroso?» sino «¿qué aspiración es prioritaria para mi pregunta?». Si le interesa saber qué ocurre realmente en las empresas de la región, el realismo del contexto manda y cederá precisión; si le interesa aislar el efecto de una intervención, ocurrirá lo contrario.</p>
+            <p class="ova-destacado__fuente"><strong>Fuente:</strong> Stol y Fitzgerald (2018).</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Para el tipo de objeto que esta unidad propone ―una decisión arquitectónica registrada o una función de aptitud en un sistema empresarial regional― tres estrategias resultan especialmente pertinentes y conviene conocerlas.</p>
+
+      <!-- Tarjetas con foto y descripción (catálogo): fotos del diseñador (02_img, 03_img, 04_img), tal como llegaron. «Tema:»,
+           «Tarjeta N ·», «Vincular…», el enlace de Drive, «Imagen:» y «Texto al pie:» no se muestran; la línea
+           «Imagen:» es la descripción para el diseñador y no va al alt: el alt es el literal de
+           Accesibilidad_imagenes.docx.
+           DESVIACIÓN DEL DI: el Word rotula «Tarjetas con foto» (texto sobre la foto); los pies traen 27, 29 y 48
+           palabras y tapaban la foto. Va como «Tarjetas con foto y descripción» (catálogo): la foto arriba y el
+           texto debajo (arquitecto, 2026-11-29). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Tres estrategias de investigación pertinentes</strong></h3>
+      <div class="ova-tarjetas ova-tarjetas--foto" data-reveal>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/02_img_arquitecturaeingenieriadesoftware.webp" alt="Equipo de profesionales de tecnología revisando información en una pantalla de computadora, mientras uno de ellos supervisa el trabajo de sus compañeros en una oficina." />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Estudio de campo</strong></h4>
+            <p>Observa el fenómeno en su entorno natural con mínima intervención, y es adecuado para preguntas del tipo «cómo ocurre» o «con qué frecuencia» en organizaciones reales.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/03_img_arquitecturaeingenieriadesoftware.webp" alt="Consultora presentando una propuesta de solución frente a una pantalla con información digital, durante una exposición en una oficina." />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Estudio de caso con enfoque de ciencia de diseño</strong></h4>
+            <p>Interviene deliberadamente: introduce una solución en una organización y observa sus efectos, y es adecuado para preguntas del tipo «qué ocurre si se aplica».</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/04_img_arquitecturaeingenieriadesoftware.webp" alt="Persona trabajando en una laptop con una pantalla de código de programación, donde aparecen instrucciones y líneas de código en diferentes colores." />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Estudio de repositorios</strong></h4>
+            <p>Analiza el rastro documental que los equipos dejan ―historial de cambios, registros de decisión, resultados de comprobaciones automatizadas―, y resulta especialmente atractivo para un profesional con acceso a los sistemas de su organización, porque produce datos objetivos sin depender de la disponibilidad de las personas.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>A continuación, se examina cómo se opera la conversión. La siguiente tabla toma tres tensiones que usted ya conoce del caso y muestra su transformación en problemas de investigación delimitados.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 5 con Nota y Fuente; sin cursiva en Nota y Fuente (ova:extras, al final).
+           Cinco columnas: en celular se desliza (KIT-012). -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 5</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>De la tensión profesional al problema de investigación delimitado</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Tensión observada en la práctica</strong></th><th><strong>Pregunta de investigación delimitada</strong></th><th><strong>Unidad de análisis</strong></th><th><strong>Constructos a observar</strong></th><th><strong>Estrategia pertinente</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>El equipo dejó de registrar decisiones a los nueve meses</td><td>¿Qué factores se asocian a la discontinuidad de la práctica de registro de decisiones en equipos de desarrollo de empresas medianas del sur andino durante el primer año de adopción?</td><td>El equipo de desarrollo</td><td>Tasa de registros por trimestre; ubicación del repositorio de registros; existencia de criterio declarado de registro; rotación del equipo</td><td>Estudio de campo con análisis de repositorios y entrevistas</td></tr>
+            <tr><td>Nadie sabe si la regla de dependencia se cumple en los servicios nuevos</td><td>¿Qué efecto tiene la incorporación de una función de aptitud automatizada sobre la densidad de violaciones de la regla de dependencia en un sistema empresarial en operación?</td><td>El servicio o módulo</td><td>Violaciones por cada mil líneas antes y después; tiempo de corrección; número de cambios rechazados</td><td>Estudio de caso con intervención y medición antes-después</td></tr>
+            <tr><td>Las revisiones de arquitectura se espacian y no producen acuerdos</td><td>¿En qué medida la vinculación explícita de cada riesgo con un impulsor del negocio se asocia a la atención efectiva de los riesgos identificados en revisiones de arquitectura?</td><td>El riesgo identificado</td><td>Presencia de vinculación; asignación de responsable y plazo; estado del riesgo a los tres meses</td><td>Estudio de campo multicaso con análisis documental</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Ninguna de las tres preguntas admite respuesta afirmativa o negativa simple, todas nombran su unidad de análisis y todas emplean constructos que pueden observarse con evidencia disponible en las organizaciones. El contexto regional se declara en la pregunta cuando condiciona la transferencia del resultado.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de Stol y Fitzgerald (2018) y Engström et al. (2020).</p>
+      </figure>
+
+      <p data-reveal>El procedimiento de delimitación admite una secuencia estable de ocho pasos que conviene aplicar en orden.</p>
+
+      <!-- Acordeón numerado (catálogo): «Paso N» no se muestra; el número lo pone el componente. Llamado:
+           «Instrucción:» del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Ocho pasos para delimitar el problema</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Despliegue cada paso para conocer su contenido.</p>
+      <div class="ova-acordeon ova-acordeon--numerado" data-reveal>
+        <div class="ova-acordeon__item is-open">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">1</span> <strong>Describa la tensión observada en lenguaje de práctica</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Con los datos que la evidencian; sin datos, lo que tiene es una impresión.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">2</span> <strong>Formule la pregunta de práctica</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Qué haría usted, y déjela por escrito, porque es la que deberá resistir a lo largo del proceso.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">3</span> <strong>Identifique lo que no se sabe aún</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Ese es el núcleo del problema de investigación y deberá demostrarse en el subtema siguiente.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">4</span> <strong>Elija la unidad de análisis</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Verifique que puede acceder a un número razonable de ellas.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">5</span> <strong>Defina los constructos</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Con criterios de identificación operativos, de modo que dos observadores los reconozcan igual.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">6</span> <strong>Redacte la pregunta de investigación</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Incorpore fenómeno, unidad, contexto y periodo.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">7</span> <strong>Derive los objetivos</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Uno general que reformule la pregunta como propósito y entre dos y cuatro específicos que sean verificables, es decir, que permitan saber cuándo se cumplieron.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">8</span> <strong>Declare el alcance y las limitaciones</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Incluida la aspiración que su estrategia sacrifica.</p></div></div>
+        </div>
+      </div>
+
+      <p data-reveal>Conviene distinguir los <strong>tipos de pregunta</strong> de investigación, porque cada uno habilita y excluye diseños distintos, y elegir mal en este punto obliga a rehacer el trabajo más adelante.</p>
+
+      <!-- Pestañas - línea (catálogo): «Pestaña N» no se muestra. Sin «Vincular imagen» en ninguna pestaña: la pieza
+           pone un icono al lado del texto. Llamado: «Instrucción:» del Word. EDITORIAL · los iconos, decorativos. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Cuatro tipos de pregunta de investigación</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>Descriptiva</strong></button>
+          <button class="ova-tabs__btn"><strong>Relacional</strong></button>
+          <button class="ova-tabs__btn"><strong>Causal</strong></button>
+          <button class="ova-tabs__btn"><strong>De diseño</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><div class="ova-tabs__media">
+            <div><p>Busca caracterizar un fenómeno tal como se presenta: qué prácticas de documentación emplean los equipos, con qué frecuencia se abandonan los registros, qué comprobaciones existen en los sistemas de la región. Se responde observando, y su valor está en que buena parte de los fenómenos de la arquitectura de <em>software</em> en el contexto regional simplemente no han sido descritos; un trabajo descriptivo bien hecho sobre una población no estudiada es una contribución legítima y con frecuencia más útil que un experimento mal diseñado.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:text-search"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Busca asociaciones entre fenómenos: si la ubicación de los registros en el repositorio se asocia a su continuidad, si el tamaño del equipo se asocia a la densidad de violaciones estructurales. Se responde comparando, y exige cuidado con la interpretación: una asociación no autoriza a afirmar causa.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:link-variant"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Busca establecer el efecto de una intervención sobre un resultado, y exige control sobre la intervención y comparación con una condición alternativa; en organizaciones reales ese control rara vez es completo, por lo que estas preguntas suelen abordarse mediante estudios antes-después con las limitaciones declaradas.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:ray-start-arrow"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Busca construir y evaluar una solución para una clase de problema, que es la forma habitual de la investigación aplicada: se produce un artefacto ―un procedimiento, un conjunto de comprobaciones, un instrumento de evaluación―, se aplica en un contexto real y se examina en qué medida produce el efecto buscado.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:pencil-ruler"></iconify-icon></div>
+          </div></div>
+        </div>
+      </div>
+
+      <p data-reveal>Observe cómo la elección condiciona todo lo demás. Si su pregunta es descriptiva, necesitará acceso a varias organizaciones y un instrumento de observación consistente, y su aporte será un panorama con categorías fundamentadas. Si es de diseño, necesitará una organización dispuesta a adoptar su propuesta durante un periodo suficiente, mediciones antes y después, y una declaración honesta de las amenazas a la validez. En un trabajo de maestría con horizonte acotado, las preguntas descriptivas y de diseño suelen ser las más viables; las causales estrictas exigen condiciones que la práctica profesional rara vez ofrece.</p>
+      <p data-reveal>Un criterio adicional, derivado de la experiencia de asesoría, merece enunciarse, aunque incomode: <strong>elija una pregunta cuya respuesta le interese aunque sea la contraria de la que espera</strong>. Si usted formula la pregunta convencido de que la intervención funcionará, y el diseño no admite que los datos muestren lo contrario, el trabajo no es investigación sino demostración. La señal de alerta es fácil de reconocer: aparece cuando el estudiante describe el resultado esperado con más precisión que el método que lo producirá.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Para tener en cuenta» (amarillo). Icono de la Nota del Word
+           (alerta). EDITORIAL · el icono mdi concreto. El rótulo cubre solo este título: «Error frecuente» va fuera. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--alerta">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para tener en cuenta</strong></h4>
+            <p>Al delimitar, tenga en cuenta una condición práctica que decide la viabilidad de un trabajo de maestría: <strong>el acceso a los datos debe verificarse antes de comprometer la pregunta</strong>, no después. Un profesional que trabaja en el sector tiene una ventaja enorme sobre un investigador externo, porque puede acceder a repositorios, resultados de comprobaciones y personas; pero esa ventaja exige tres condiciones formales que conviene resolver de inmediato: la autorización escrita de la organización para usar sus datos con fines académicos, el acuerdo sobre qué se publicará y qué permanecerá reservado, y la anonimización de datos personales y de información comercial sensible. En el marco peruano, además, la investigación conducente a grado se rige por principios de integridad científica establecidos a nivel nacional, y el trabajo final se registra en el Registro Nacional de Trabajos de Investigación de la Superintendencia Nacional de Educación Superior Universitaria, desde donde queda públicamente accesible. Esa publicidad no es un trámite: significa que el acuerdo sobre confidencialidad debe tomarse al inicio, cuando todavía puede negociarse el alcance, y no al final, cuando el texto ya está escrito.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DISEÑO: «Error frecuente» no trae rótulo de componente y viene en renglón propio: va como subtítulo con su
+           párrafo, no como recuadro (como el tema 2). -->
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Error frecuente</strong></h4>
+      <p data-reveal>En la formulación de problemas es frecuente encontrar la <strong>pregunta de consultoría disfrazada de pregunta de investigación</strong>, del tipo «¿cómo mejorar la arquitectura del sistema X de la empresa Y?».</p>
+
+      <!-- Pestañas - línea (catálogo): «Pestaña N» no se muestra. Sin «Vincular imagen»: icono al lado del texto.
+           Llamado: «Instrucción:» del Word. EDITORIAL · los iconos, decorativos (la serie de «Error frecuente» del
+           curso). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Error frecuente: la pregunta de consultoría disfrazada</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>Por qué ocurre</strong></button>
+          <button class="ova-tabs__btn"><strong>Consecuencias</strong></button>
+          <button class="ova-tabs__btn"><strong>Cómo se detecta</strong></button>
+          <button class="ova-tabs__btn"><strong>Cómo se corrige</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><div class="ova-tabs__media">
+            <div><p>Porque el profesional llega con un encargo laboral real y lo traslada al ámbito académico sin transformarlo, y porque la formulación resulta cómoda: el acceso está garantizado y el valor para la organización es evidente.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:help-circle-outline"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Aparecen en la sustentación. La primera es que la pregunta no tiene respuesta equivocada posible: cualquier mejora propuesta la responde, de modo que no hay nada que comprobar. La segunda es que el resultado no es transferible, porque describe una solución para un sistema que nadie más tiene. La tercera es que el marco teórico se vuelve decorativo, ya que ninguna literatura puede sostener ni refutar una recomendación particular.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-outline"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Con dos pruebas: pregúntese si algún resultado posible de su trabajo podría contradecir lo que usted espera, y pregúntese qué podría aprender de su trabajo una empresa distinta de la estudiada. Si la respuesta a ambas es negativa, la pregunta es de consultoría.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:magnify"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Elevando el nivel del fenómeno: no «cómo mejorar la arquitectura de X» sino «qué efecto tiene la intervención I sobre el fenómeno F en organizaciones con las características de X», que es una pregunta comprobable y transferible.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:wrench-outline"></iconify-icon></div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- DISEÑO: «Criterio de aceptación» no trae rótulo de componente: va como subtítulo con su párrafo, no como recuadro. -->
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Criterio de aceptación</strong></h4>
+      <p data-reveal>Para verificar que un problema de investigación está correctamente delimitado, considere los siguientes criterios de aceptación:</p>
+
+      <!-- Lista numerada básica (catálogo): el número lo pone el componente y se ve (el párrafo siguiente remite al «criterio 2») -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>La pregunta nombra el fenómeno, la unidad de análisis, el contexto y el periodo.</li>
+        <li>La pregunta admite al menos dos respuestas posibles, de modo que exista algo que comprobar.</li>
+        <li>Los constructos están definidos con criterios de identificación que dos observadores aplicarían igual.</li>
+        <li>La estrategia de investigación elegida es coherente con la aspiración prioritaria de la pregunta, y la aspiración sacrificada está declarada como limitación.</li>
+        <li>El acceso a las unidades de análisis y a sus datos está verificado y autorizado por escrito.</li>
+        <li>El resultado esperado puede enunciarse como una regla del tipo «para lograr el efecto E en el contexto C, aplíquese la intervención I», aunque su validación exceda el alcance del trabajo.</li>
+      </ol>
+
+      <p data-reveal>Si el criterio 2 no se cumple, lo que existe es un encargo profesional y deberá reformularse antes de continuar.</p>
+
+      <!-- DISEÑO: «Profundización conceptual» no trae rótulo de componente: va como subtítulo con su párrafo, no como recuadro. -->
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Profundización conceptual</strong></h4>
+      <p data-reveal>Delimitar no significa reducir arbitrariamente el problema, sino establecer qué fenómeno se estudiará, en quién o en qué unidad se observará, dónde y durante qué periodo. La delimitación debe dejar una pregunta investigable y evitar que la formulación presuponga la solución. Cuando los constructos pueden observarse de maneras diferentes, es necesario definir indicadores o criterios que hagan posible una lectura consistente de la evidencia.</p>
+
+      <p data-reveal><strong>Ejercicio desarrollado. Transformar un problema de práctica en problema de investigación.</strong> Este ejercicio le ayuda a realizar el cambio de rol que exige la investigación aplicada: pasar de querer solucionar inmediatamente una dificultad profesional a formular una pregunta que pueda producir conocimiento verificable. La práctica se concentra en delimitar contexto, unidad de análisis, constructos y condiciones de contraste antes de proponer una intervención.</p>
+      <p data-reveal><strong>Situación.</strong> Un equipo afirma: «No documentamos adecuadamente nuestras decisiones arquitectónicas» y propone implementar una herramienta de ADR. No ha medido la práctica ni ha demostrado qué factores explican su discontinuidad.</p>
+      <p data-reveal><strong>Procedimiento.</strong></p>
+
+      <!-- Lista numerada básica (catálogo) -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Separe la dificultad de práctica de la pregunta de conocimiento.</li>
+        <li>Delimite contexto, periodo y unidad de análisis.</li>
+        <li>Formule una pregunta que admita más de una respuesta.</li>
+        <li>Seleccione constructos y observables.</li>
+        <li>Elija una estrategia que permita responder la pregunta antes de proponer una solución.</li>
+      </ol>
+
+      <!-- Aquí «Criterio de aceptación.» viene dentro del párrafo: etiqueta en línea. -->
+      <p data-reveal><strong>Criterio de aceptación.</strong> La formulación no presupone la solución, declara unidad de análisis, contexto y periodo, operacionaliza los constructos y deja abierta una respuesta empíricamente contrastable.</p>
+
+      <!-- Botón de ventana modal (catálogo, KIT-006) · «Solución comentada»; sin «Título de la ventana:» en el Word, la
+           ventana lleva el título del botón. «Título del botón:» y «Texto de la ventana:» no se muestran. En el orden
+           del Word: dos párrafos y después tres viñetas. Sin negrilla en el botón: en el Word solo la lleva la etiqueta. -->
+      <div class="ova-ventana">
+        <button class="ova-btn ova-btn--outline ova-ventana__boton" data-ova-modal-open="solucion-3-1"><iconify-icon icon="mdi:card-text-outline"></iconify-icon> Solución comentada</button>
+        <div class="ova-modal" id="solucion-3-1"><div class="ova-modal__dialog">
+          <div class="ova-modal__head"><h3>Solución comentada</h3><button class="ova-modal__close" data-ova-modal-close aria-label="Cerrar"><iconify-icon icon="mdi:close"></iconify-icon></button></div>
+          <div class="ova-modal__body">
+            <p>Pregunta de práctica: ¿cómo facilitar el registro de decisiones del equipo?</p>
+            <p>Pregunta de investigación propuesta: ¿qué condiciones del flujo de trabajo se asocian con la proporción de cambios arquitectónicos que tienen un ADR en este equipo durante los doce meses posteriores a la adopción? Unidad: el equipo y sus cambios durante ese periodo.</p>
+            <ul class="ova-vinetas">
+              <li>Observe cambios que requerían decisión, ADR vinculados, tiempo hasta el registro y medio de almacenamiento.</li>
+              <li>La proporción usa como denominador cambios arquitectónicos identificados con una regla explícita; contar solo ADR no demuestra continuidad. Proponga análisis longitudinal de repositorio y contraste con el equipo si existe autorización.</li>
+              <li>Sin datos disponibles, la formulación queda como propuesta y no como resultado ni explicación causal.</li>
+            </ul>
+          </div>
+          <div class="ova-modal__foot"><button class="ova-btn ova-btn--outline" data-ova-modal-close>Cerrar</button></div>
+        </div></div>
+      </div>
+
+      <p data-reveal>Con el objeto delimitado queda la tarea que sostiene su legitimidad: demostrar que la pregunta no está respondida y situarla en lo que la disciplina y la industria ya saben. De eso trata el subtema final de la asignatura.</p>
+
+      <section class="ua-seccion" id="tema3-2" data-reveal>
+        <h2 class="ua-seccion__titulo">3.2 Marco teórico preliminar con perspectiva industrial</h2>
+      </section>
+
+      <p data-reveal>Un <strong>marco teórico preliminar</strong> es la construcción que sitúa el problema formulado dentro de lo que ya se sabe: define los constructos con los que se razonará, expone los hallazgos disponibles sobre el fenómeno y demuestra dónde está el vacío que la investigación pretende cubrir. El adjetivo «preliminar» no es una excusa para la superficialidad: significa que la construcción se hace al inicio, con el alcance suficiente para justificar la pregunta, y que se ampliará durante el desarrollo del trabajo.</p>
+      <p data-reveal>Conviene precisar lo que un marco teórico <strong>no</strong> es, porque el error más extendido consiste en confundirlo con su apariencia. No es un desfile de definiciones de autores diversos; no es un resumen de los libros del curso; no es un capítulo de relleno entre el problema y la metodología. Es un argumento, y como todo argumento tiene una conclusión: esta pregunta no está respondida, y estas son las herramientas conceptuales con las que voy a responderla.</p>
+      <p data-reveal>La diferencia entre un marco que argumenta y uno que enumera está en cómo se construye. Un marco que enumera se escribe buscando autores que hablen del tema; un marco que argumenta se escribe ejecutando una <strong>búsqueda documentada</strong> con protocolo declarado, de modo que cualquier lector pueda reconstruirla y verificar que el vacío existe. Ese protocolo es un artefacto que debe aparecer en el texto.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 6 con Nota y Fuente. Las comillas tipográficas de la cadena de búsqueda van
+           como vienen en el Word. -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 6</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Protocolo de búsqueda documentada para el marco teórico preliminar</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Elemento del protocolo</strong></th><th><strong>Qué debe declararse</strong></th><th><strong>Ejemplo aplicado al caso de Andes Travel</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Pregunta que guía la búsqueda</td><td>El enunciado que la revisión debe ayudar a responder</td><td>¿Qué se sabe sobre los factores asociados a la continuidad de la práctica de registro de decisiones arquitectónicas?</td></tr>
+            <tr><td>Cadena de búsqueda</td><td>Términos, sinónimos y operadores empleados, en el idioma de la literatura</td><td>“architecture decision record” OR “architectural decision” AND (adoption OR sustainability OR practice)</td></tr>
+            <tr><td>Fuentes consultadas</td><td>Bases de datos académicas y, cuando corresponda, fuentes de la industria</td><td>Bases de literatura formal en computación; repositorios institucionales; blogs técnicos y documentación de proyectos abiertos</td></tr>
+            <tr><td>Periodo cubierto</td><td>Rango de años y su justificación</td><td>Desde 2011, año de publicación del formato original, hasta la fecha de la búsqueda</td></tr>
+            <tr><td>Criterios de inclusión</td><td>Qué se conserva</td><td>Estudios empíricos sobre uso o adopción de registros de decisión en organizaciones o proyectos reales</td></tr>
+            <tr><td>Criterios de exclusión</td><td>Qué se descarta y por qué</td><td>Trabajos que solo proponen herramientas sin evaluación; textos sin descripción del método empleado</td></tr>
+            <tr><td>Evaluación de calidad de las fuentes</td><td>Cómo se juzga la solidez de cada fuente, distinguiendo formales de grises</td><td>Para fuentes formales, revisión por pares y descripción del método; para fuentes grises, autoría identificable, experiencia declarada y datos verificables</td></tr>
+            <tr><td>Procedimiento complementario</td><td>Técnicas de ampliación de la muestra</td><td>Rastreo de referencias hacia atrás y hacia adelante desde los trabajos más citados</td></tr>
+            <tr><td>Resultado del tamizaje</td><td>Cantidad de documentos en cada etapa</td><td>Identificados, tras eliminar duplicados, tras leer título y resumen, tras leer texto completo</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> El protocolo se declara en el texto del marco teórico, aunque de forma resumida; su función es permitir que un tercero reconstruya la búsqueda y evalúe si el vacío señalado es real o es producto de una búsqueda incompleta.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de Garousi et al. (2019) y Ralph et al. (2020).</p>
+      </figure>
+
+      <p data-reveal>Corresponde ahora abordar el rasgo que el resultado de aprendizaje exige de manera expresa: la <strong>perspectiva industrial</strong>. En arquitectura de <em>software</em> existe una asimetría que conviene conocer antes de construir cualquier marco: buena parte del conocimiento operativo de la disciplina no se publica en revistas académicas sino en libros profesionales, informes técnicos de organizaciones, documentación de proyectos abiertos, conferencias de la industria y publicaciones de practicantes. Los registros de decisión que esta unidad estudia nacieron en una entrada de blog; las funciones de aptitud, en un libro profesional; la plantilla arc42 y el modelo C4 son productos de practicantes. Un marco teórico que se limite a la literatura formal dejará fuera, precisamente, el conocimiento que la práctica usa.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo) · «Dato con evidencia». Icono de la Nota del Word (gráfico de
+           barras). EDITORIAL · el icono mdi concreto. Dos párrafos dentro: la «Fuente:» del Word cierra el bloque. -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:chart-bar"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Dato con evidencia</strong></h4>
+            <p>El siguiente dato permite dimensionar cuán reconocido está este problema en la propia comunidad investigadora. Garousi, Felderer y Mäntylä (2019), en un artículo publicado en <em>Information and Software Technology</em>, desarrollaron guías para incorporar literatura gris ―entradas de blog, documentos técnicos, videos y materiales similares― y conducir revisiones multivocales de literatura en ingeniería de <em>software</em>, argumentando que estas revisiones resultan útiles tanto para investigadores como para profesionales porque sintetizan simultáneamente el estado del arte y el estado de la práctica. La lectura profesional es directa: incorporar fuentes de la industria en su marco no es una licencia frente al rigor sino una decisión metodológica con guías establecidas.</p>
+            <p>Lo que sí exige es disciplina adicional, porque la literatura gris no pasó por revisión de pares: debe evaluarse la autoría, la experiencia declarada de quien escribe, la existencia de datos que respalden las afirmaciones y la posible existencia de un interés comercial detrás del texto. Y debe reportarse por separado de la literatura formal, de modo que el lector distinga el origen de cada afirmación.</p>
+            <p class="ova-destacado__fuente"><strong>Fuente:</strong> Garousi et al. (2019).</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Con las fuentes reunidas queda la operación intelectual que da valor al marco: la <strong>síntesis</strong>. Sintetizar no es resumir cada fuente en un párrafo. Es organizar los hallazgos alrededor de los constructos del problema y mostrar qué dicen en conjunto, dónde coinciden, dónde discrepan y qué no abordan. Una estructura que funciona bien para un marco preliminar de maestría tiene cuatro movimientos.</p>
+
+      <!-- Listado de pasos vertical (catálogo): cuatro pasos. «Paso N» no se muestra: el número lo pone la pieza. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Cuatro movimientos de la síntesis</strong></h3>
+      <div class="ova-stepper ova-stepper--lista" data-reveal>
+        <div class="ova-step"><div class="ova-step__num"><span>01</span></div><div class="ova-step__card"><h3><strong>Definir los constructos</strong></h3><p>Con precisión, y declarar la definición que se adopta cuando existen varias en circulación; si tres autores definen distinto «adopción de una práctica», el marco debe decir cuál usa y por qué.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>02</span></div><div class="ova-step__card"><h3><strong>Exponer lo que se sabe</strong></h3><p>Sobre el fenómeno, agrupado por temas y no por autores: no «Pérez dice... y luego González dice...», sino «los estudios disponibles coinciden en X, mientras discrepan en Y».</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>03</span></div><div class="ova-step__card"><h3><strong>Mostrar el vacío</strong></h3><p>Señalando con precisión qué pregunta queda sin responder y con qué evidencia se sostiene esa afirmación.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>04</span></div><div class="ova-step__card"><h3><strong>Conectar el vacío con la pregunta</strong></h3><p>La propia, explicitando qué añadiría su trabajo.</p></div></div>
+      </div>
+
+      <!-- DISEÑO: «Importante» no trae rótulo de componente y viene en renglón propio: va como subtítulo con su
+           párrafo, no como recuadro. En 3.1 «Importante. » venía dentro del párrafo: es la forma del Word en cada sitio. -->
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Importante</strong></h4>
+      <p data-reveal>Es importante considerar que <strong>el vacío debe demostrarse, no declararse</strong>. La frase «existe escasa investigación sobre este tema» no es un argumento: es una afirmación que exige prueba, y la prueba es el protocolo de búsqueda con sus resultados de tamizaje. Un vacío demostrado se enuncia de otro modo: «la búsqueda identificó once estudios empíricos sobre adopción de registros de decisión; diez analizan proyectos de código abierto y uno estudia una organización industrial; ninguno examina la continuidad de la práctica después del primer año ni considera organizaciones con equipos menores de diez personas». Esa formulación es comprobable, sitúa el aporte con exactitud y protege al estudiante en la sustentación, porque convierte una impresión en un hallazgo del propio trabajo.</p>
+      <!-- Ilustración «El vacío demostrado» (ilustrador; arquitecto, 2026-11-29). EDITORIAL: el dibujo, el pie y el texto
+           alterno. Guion en insumos/ILUSTRACIONES.md. -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-vacio-demostrado.svg" alt="Un estante con tres compartimentos. En el primero, marcado con un grafo de ramas de código, hay diez documentos; en el segundo, marcado con un edificio, hay uno solo; el tercero, marcado con un calendario, está vacío y lleva un marco amarillo. Una persona lo señala." />
+        <figcaption>Los once estudios de la búsqueda, repartidos: diez sobre proyectos de código abierto, uno sobre una organización industrial y ninguno sobre la continuidad de la práctica después del primer año.</figcaption>
+      </figure>
+
+      <p data-reveal>Conviene además atender una operación que suele resolverse mal y que conecta este subtema con toda la asignatura: la <strong>operacionalización de los constructos</strong>. Los conceptos con los que trabaja la arquitectura son de alto nivel ―calidad arquitectónica, mantenibilidad, gobierno, deuda― y no pueden observarse directamente. El marco teórico es el lugar donde se traducen en algo observable, y la traducción debe justificarse con la literatura, no inventarse. Si usted estudia la continuidad de la práctica de registro, el constructo «continuidad» puede operacionalizarse como la cantidad de registros aceptados por trimestre durante el periodo, o como la proporción de cambios de alcance arquitectónico que produjeron un registro; ambas son defendibles y deben declararse.</p>
+      <p data-reveal>Si estudia el efecto de una función de aptitud sobre la conformidad estructural, el constructo «conformidad» puede operacionalizarse como densidad de violaciones de dependencia por cada mil líneas, dato que las herramientas de verificación de arquitectura ya producen. Observe que en los dos casos la fuente del dato es un artefacto que usted aprendió a construir en el tema 1: el registro de decisión y la función de aptitud no son solo instrumentos de gobierno, son también <strong>instrumentos de medición</strong>, y esa doble condición es lo que hace investigables los fenómenos de esta unidad.</p>
+
+      <!-- DISEÑO: «Contraejemplo» no trae rótulo de componente: va como subtítulo con su párrafo, no como recuadro. -->
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Contraejemplo</strong></h4>
+      <p data-reveal>A continuación, se presenta una situación en la que podrá identificar una formulación equivocada y contrastarla con la adecuada.</p>
+
+      <!-- Comparativo (catálogo), neutro, como pide el rótulo. «Título:» no se muestra. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Dos formulaciones del mismo problema</strong></h3>
+      <div class="ova-vs" data-reveal>
+        <div class="ova-vs__card">
+          <span class="ova-vs__card-tag"><strong>Formulación equivocada</strong></span>
+          <p>«Problema: las empresas de <em>software</em> del Cusco no documentan adecuadamente sus arquitecturas. Objetivo: proponer un modelo de documentación arquitectónica basado en buenas prácticas internacionales. Marco teórico: se desarrollan los conceptos de arquitectura de <em>software</em> según Bass, de documentación según arc42, de calidad según ISO 25010 y de decisiones según Nygard».</p>
+        </div>
+        <div class="ova-vs__divider">VS</div>
+        <div class="ova-vs__card ova-vs__card--alt">
+          <span class="ova-vs__card-tag"><strong>Formulación adecuada</strong></span>
+          <p>«¿Qué prácticas de documentación arquitectónica emplean los equipos de desarrollo de empresas de <em>software</em> de entre cinco y veinte personas de la región Cusco, y qué preocupaciones de sus interesados quedan sin atender?».</p>
+        </div>
+      </div>
+
+      <p data-reveal>La propuesta resulta razonable en apariencia y suele aprobarse en primera instancia. Sus debilidades, sin embargo, son estructurales. El problema afirma un hecho ―que no documentan «adecuadamente»― sin evidencia que lo sustente y sin definir el criterio de adecuación, de modo que el punto de partida es una impresión. El objetivo propone un modelo, es decir, entrega una solución antes de haber caracterizado el fenómeno, con lo que la investigación queda sin nada que comprobar: cualquier modelo lo cumple. El marco teórico enumera cuatro definiciones de cuatro autores sin conectarlas entre sí ni con el problema, y no demuestra vacío alguno; podría anteceder a casi cualquier trabajo del área. Y no aparecen unidad de análisis, contexto delimitado ni periodo.</p>
+      <p data-reveal>La formulación adecuada describe antes de prescribir, fija la unidad de análisis en el equipo, acota el contexto por tamaño y región, admite resultados que podrían contradecir lo esperado, y su marco teórico tiene una tarea precisa: definir qué cuenta como práctica de documentación y como preocupación de interesado, y mostrar qué se sabe ya sobre ambas cosas en organizaciones de ese tamaño.</p>
+      <p data-reveal>Corresponde abordar una cuestión operativa que decide la calidad del producto final y que se resuelve al inicio o no se resuelve: la gestión de las fuentes. El siguiente pódcast presenta tres prácticas que conviene adoptar desde la primera lectura.</p>
+
+      <!-- Pódcast · portada por defecto (catálogo). Título, conductor y llamado literales del Word («Título:»,
+           «Conductor:», «Instrucción:», «Vincular audio:» y «Transcripción:» no se muestran). Audio: el .mp3 que
+           vincula el Word (insumos/multimedia, 1 min 36 s), con Plyr de assets/vendor. «Transcripción:» del Word:
+           seis párrafos literales en el desplegable de la pieza, con el rótulo base del catálogo (como gov-u01-irp
+           tema3). Sin voces en negrilla: el Word no las trae. -->
+      <section class="ova-episodio" data-reveal>
+        <div class="ova-episodio__cabecera">
+          <div class="ova-episodio__portada"><iconify-icon icon="mdi:microphone-outline" aria-hidden="true"></iconify-icon></div>
+          <div><span class="ova-episodio__eyebrow">Pódcast</span><h3 class="ova-episodio__titulo">La gestión de las fuentes del marco teórico</h3><p class="ova-episodio__conductor">Con Universidad Andina del Cusco</p></div>
+        </div>
+        <p class="ova-llamado"><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el audio.</p>
+        <audio data-ova-plyr preload="metadata"><source src="assets/audio/01_pod_arquitecturaeingenieriadesoftware.mp3" type="audio/mpeg"></audio>
+        <details class="ova-episodio__transcripcion"><summary>Leer transcripción del pódcast</summary><div class="ova-episodio__texto">
+          <p>Sostener a mano la correspondencia entre lo que se lee y lo que se cita resulta inviable. Se resuelve al inicio o no se resuelve.</p>
+          <p>Bienvenido al Pódcast de Posgrados de la Universidad Andina Virtual. Usted va a conocer la gestión de las fuentes del marco teórico. Veremos tres prácticas que conviene adoptar desde la primera lectura.</p>
+          <p>Un marco teórico preliminar razonable moviliza entre treinta y sesenta documentos. La primera práctica es registrar cada fuente en un gestor bibliográfico con sus datos completos, y no al final. Reconstruir referencias después consume días y es la causa más frecuente de errores en la lista final. La segunda es tomar notas por constructo y no por documento.</p>
+          <p>En lugar de un resumen de cada texto, mantenga un archivo por concepto con la referencia precisa. Esa organización hace posible sintetizar por temas en lugar de desfilar autores. La tercera es distinguir en las propias notas, con una marca explícita, tres cosas que luego se confunden.</p>
+          <p>¿Qué afirma la fuente, qué interpreta usted y qué se le ocurre? Esa distinción evita el error más grave del trabajo académico. Es atribuir a un autor una idea propia o presentar como propia una idea ajena. Su reto: en su próxima lectura, marque qué afirma la fuente, qué interpreta usted y qué se le ocurre.</p>
+          <p>Esto fue el Pódcast de Posgrados de la Universidad Andina Virtual. Gracias por escucharnos.</p>
+        </div></details>
+      </section>
+
+      <p data-reveal>Sobre este último punto conviene una advertencia dirigida al contexto peruano. Los trabajos conducentes a grado se someten a revisión de similitud y quedan públicamente accesibles una vez registrados, de modo que las consecuencias de una atribución incorrecta son duraderas y verificables por cualquiera. La prevención no consiste en parafrasear con habilidad sino en trabajar de otro modo: leer, cerrar la fuente, escribir con las propias palabras lo que se entendió y recién entonces volver a la fuente para verificar la fidelidad y colocar la cita. Escribir con el documento original a la vista produce casi inevitablemente una paráfrasis demasiado próxima al texto.</p>
+      <p data-reveal>Queda una última recomendación sobre el alcance. Un marco preliminar no debe agotar la literatura del área; debe cubrir con solidez los constructos de la pregunta. La señal de que el alcance está bien ajustado es que cada sección del marco pueda responder a la pregunta «¿para qué necesito esto en mi investigación?» con una respuesta concreta: para definir un constructo, para justificar una decisión metodológica, para sostener el vacío o para tener con qué dialogar en la discusión de resultados. Todo lo que no responda a una de esas cuatro funciones puede eliminarse sin pérdida.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Para tener en cuenta» (amarillo). Icono de la Nota del Word
+           (libro abierto). EDITORIAL · el icono mdi concreto. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--alerta">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:book-open-page-variant-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para tener en cuenta</strong></h4>
+            <p>Al construir el marco, tenga en cuenta una práctica que mejora de manera notoria la calidad del resultado y que pocos estudiantes aplican: <strong>lea primero los estudios secundarios</strong>. Antes de buscar artículos individuales, busque revisiones sistemáticas y estudios de mapeo sobre su tema; un buen estudio secundario le entrega, en una sola lectura, el panorama del área, la clasificación de los trabajos existentes y, con frecuencia, la declaración explícita de los vacíos que sus autores detectaron. Esa lectura le ahorrará semanas y le permitirá situar su pregunta con precisión desde el comienzo. En el contexto peruano conviene además revisar el repositorio nacional de acceso abierto y el registro nacional de trabajos conducentes a grados y títulos, no solo para conocer antecedentes locales sino para comprobar si su pregunta ya fue abordada en una tesis de la región, comprobación que un jurado hará de todos modos.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aquí «Error frecuente.» viene dentro del párrafo: etiqueta en línea. -->
+      <p data-reveal><strong>Error frecuente.</strong> En la construcción de marcos teóricos es frecuente encontrar el <strong>desfile de definiciones</strong>: una sucesión de párrafos que empiezan con «según el autor X, la arquitectura de <em>software</em> es...» y terminan sin que ninguna definición se use después.</p>
+
+      <!-- Pestañas (catálogo), en píldora con icono. «Pestaña N» no se muestra. Llamado: «Instrucción:» del Word.
+           EDITORIAL · iconos decorativos (la serie de «Error frecuente» del curso). En celular se apilan (ova:extras).
+           La otra serie «Error frecuente» del tema viene rotulada «Pestañas - línea»: se ven distintas porque el Word
+           las rotula distinto. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Error frecuente: el desfile de definiciones</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs ova-tabs--pildoras" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><iconify-icon icon="mdi:help-circle-outline"></iconify-icon> <strong>Por qué ocurre</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:alert-outline"></iconify-icon> <strong>Consecuencias</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:magnify"></iconify-icon> <strong>Cómo se detecta</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:wrench-outline"></iconify-icon> <strong>Cómo se corrige</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><p>Por dos razones convergentes: la creencia de que el marco teórico se evalúa por la cantidad de autores citados, y la dificultad real de sintetizar, que exige leer varias fuentes a la vez en lugar de una después de otra.</p></div>
+          <div class="ova-tabs__panel"><p>Son concretas y aparecen en la evaluación del trabajo: el marco no permite justificar las decisiones metodológicas, los constructos quedan sin operacionalizar y en la discusión de resultados el autor no tiene con qué dialogar, porque nunca estableció qué esperaba encontrar.</p></div>
+          <div class="ova-tabs__panel"><p>Con una prueba simple: recorra su marco y marque cada definición que se vuelve a usar en los capítulos siguientes; si la mayoría no reaparece, el marco es decorativo.</p></div>
+          <div class="ova-tabs__panel"><p>Invirtiendo el orden de la escritura: parta de los constructos de su pregunta, y para cada uno busque qué necesita saber ―cómo se define, cómo se ha medido, qué hallazgos existen―, descartando todo aquello que no responda a esas tres necesidades.</p></div>
+        </div>
+      </div>
+
+      <!-- DISEÑO: «Criterio de aceptación» no trae rótulo de componente: va como subtítulo con su párrafo, no como recuadro. -->
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Criterio de aceptación</strong></h4>
+      <p data-reveal>Para verificar que un marco teórico preliminar cumple el estándar esperado, considere los siguientes criterios de aceptación:</p>
+
+      <!-- Lista numerada básica (catálogo): el párrafo siguiente remite al «criterio 5» -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Declara el protocolo de búsqueda con cadena, fuentes, periodo, criterios de inclusión y exclusión, y resultados del tamizaje.</li>
+        <li>Distingue de manera explícita las fuentes formales de las fuentes de la industria y declara cómo evaluó la calidad de estas últimas.</li>
+        <li>Define cada constructo de la pregunta y declara la definición adoptada cuando existen varias.</li>
+        <li>Organiza los hallazgos por temas y no por autores, señalando coincidencias y discrepancias.</li>
+        <li>Demuestra el vacío con los resultados de la propia búsqueda y no mediante una afirmación general.</li>
+        <li>Cada constructo queda operacionalizado en una medida u observable justificado con la literatura.</li>
+      </ol>
+
+      <p data-reveal>Si el criterio 5 no se cumple, el marco describe un tema, pero no sostiene una investigación.</p>
+
+      <!-- DISEÑO: «Profundización conceptual» no trae rótulo de componente: va como subtítulo con su párrafo, no como recuadro. -->
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Profundización conceptual</strong></h4>
+      <p data-reveal>Un vacío de investigación no se demuestra porque el investigador declare que «hay poca información». Se construye mediante una búsqueda reproducible, un tamizaje explícito y una comparación de lo que la literatura y la evidencia industrial sí permiten afirmar frente a lo que todavía permanece sin resolver. El marco teórico preliminar, por tanto, no es un inventario de autores: es la base argumental que permite ubicar el problema y justificar el vacío.</p>
+
+      <p data-reveal><strong>Ejercicio desarrollado. Construir un protocolo de búsqueda que permita demostrar un vacío.</strong> Aquí se practica cómo transformar una búsqueda bibliográfica en un procedimiento reproducible que permita sostener un vacío de conocimiento. El objetivo es que otra persona pueda comprender qué se buscó, dónde, durante qué periodo y con qué criterios se seleccionó o descartó evidencia.</p>
+      <p data-reveal><strong>Situación.</strong> El estudiante encuentra muchos artículos sobre ADR, pero no sabe si existe evidencia sobre continuidad de la práctica en equipos de <em>software</em> del sur andino.</p>
+      <p data-reveal><strong>Procedimiento.</strong></p>
+
+      <!-- Lista numerada básica (catálogo) -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Defina constructos y sinónimos.</li>
+        <li>Construya cadenas reproducibles.</li>
+        <li>Seleccione bases y repositorios.</li>
+        <li>Declare periodo, idiomas y criterios de inclusión/exclusión.</li>
+        <li>Registre resultados del tamizaje.</li>
+        <li>Organice hallazgos por constructo y formule el vacío solo después de revisar la evidencia.</li>
+      </ol>
+
+      <!-- Aquí «Criterio de aceptación.» viene dentro del párrafo: etiqueta en línea. -->
+      <p data-reveal><strong>Criterio de aceptación.</strong> Otra persona puede reconstruir la búsqueda y obtener un conjunto comparable; el vacío se deriva de los resultados del tamizaje y no de una afirmación general del investigador.</p>
+
+      <!-- Botón de ventana modal (catálogo, KIT-006) · «Solución comentada», igual que el de 3.1: un párrafo y seis
+           viñetas. Las comillas rectas de la cadena de búsqueda van como vienen en el Word. -->
+      <div class="ova-ventana">
+        <button class="ova-btn ova-btn--outline ova-ventana__boton" data-ova-modal-open="solucion-3-2"><iconify-icon icon="mdi:card-text-outline"></iconify-icon> Solución comentada</button>
+        <div class="ova-modal" id="solucion-3-2"><div class="ova-modal__dialog">
+          <div class="ova-modal__head"><h3>Solución comentada</h3><button class="ova-modal__close" data-ova-modal-close aria-label="Cerrar"><iconify-icon icon="mdi:close"></iconify-icon></button></div>
+          <div class="ova-modal__body">
+            <p>Use como pregunta de revisión qué condiciones se han estudiado sobre continuidad del registro de decisiones.</p>
+            <ul class="ova-vinetas">
+              <li>Cadena candidata: ("architecture decision record" OR "architecture decision records") AND (adoption OR continuity OR sustainability).</li>
+              <li>Adáptela a los campos y sintaxis de las fuentes elegidas y registre fecha, periodo e idiomas.</li>
+              <li>Incluya evidencia sobre uso sostenido; registre por separado textos de definición y de herramientas, útiles para conceptos pero no necesariamente para explicar continuidad.</li>
+              <li>Lea métodos y resultados antes de sintetizar.</li>
+              <li>En esta situación no se suministra una búsqueda ejecutada: por tanto, no se informan cantidades ni se declara un vacío demostrado.</li>
+              <li>El producto es un protocolo con una conclusión pendiente de evidencia, que podrá modificarse si la búsqueda muestra una respuesta previa.</li>
+            </ul>
+          </div>
+          <div class="ova-modal__foot"><button class="ova-btn ova-btn--outline" data-ova-modal-close>Cerrar</button></div>
+        </div></div>
+      </div>
+
+      <p data-reveal><strong>Introducción.</strong> El video presenta el uso de Istio y de herramientas de observabilidad para analizar el comportamiento de una aplicación basada en microservicios, identificar problemas en su despliegue y comprobar los resultados de las correcciones. Este recurso permite relacionar los requisitos arquitectónicos con evidencias observables del funcionamiento del sistema y reflexionar sobre la importancia de verificar la coherencia entre el diseño y la implementación.</p>
+
+      <!-- Video (catálogo) · Wikimedia Commons, enlace del Word (https://commons.wikimedia.org/wiki/File:DotScale_2018_-_David_Gageot_-_Istio,_understanding_and_fixing_bugs_with_a_service-mesh.webm),
+           incrustado con el reproductor de Commons (?embedplayer=yes; arquitecto, 2026-11-29), mismo marco que los de
+           los temas 1 y 2. «Instrucción:» y «Leyenda:» no se muestran. EDITORIAL · el title del iframe sale del título
+           de la leyenda. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://commons.wikimedia.org/wiki/File:DotScale_2018_-_David_Gageot_-_Istio,_understanding_and_fixing_bugs_with_a_service-mesh.webm?embedplayer=yes" title="Istio, understanding and fixing bugs with a service-mesh" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Fuente:</strong> Gageot, D. (2018, 21 de junio). <em>Istio, understanding and fixing bugs with a service-mesh</em> [video]. dotconferences.
+        </figcaption>
+      </figure>
+
+      <!-- DISEÑO: la URL viene como texto en el Word; va como enlace activo en pestaña nueva, con la URL literal como
+           texto y sin punto final, como en el Word (arquitecto, 2026-11-29). En celular se parte donde haga falta
+           (ova:extras). -->
+      <p data-reveal><strong>Alternativa escrita en español.</strong> <em>Funciones de aptitud (Fitness Functions)</em>, de Fausto de la Torre. Esta lectura explica cómo convertir atributos arquitectónicos, como la mantenibilidad y el rendimiento, en condiciones verificables mediante métricas y comprobaciones repetibles. Disponible en <a href="https://faustodelatog.github.io/es/tecnologia/2018/02/27/Funciones-de-Aptitud.html" target="_blank" rel="noopener">https://faustodelatog.github.io/es/tecnologia/2018/02/27/Funciones-de-Aptitud.html</a></p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Para reflexionar» (dorado). EDITORIAL · icono del título
+           (el Word no trae nota de icono). -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--reflexion">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:head-question-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para reflexionar</strong></h4>
+            <p>¿Cómo utilizaría herramientas de observabilidad y pruebas para comprobar que una implementación de microservicios cumple los requisitos arquitectónicos definidos para su caso de estudio?</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Contraste las ideas presentadas con el caso de la unidad y registre una decisión arquitectónica, una condición de uso y un riesgo que deba verificarse antes de adoptar la solución. Puede utilizar el video o la lectura alternativa en español para responder la pregunta orientadora; ambos recursos son complementarios y no sustituyen el análisis del caso ni los criterios de evaluación de la unidad.</p>
+      <p data-reveal><strong>Actividad de aplicación.</strong> A partir del video o de la lectura, formule una regla arquitectónica para el caso de estudio y explique cómo comprobaría su cumplimiento. Identifique qué se observará, cómo se registrará el resultado y qué criterio permitirá determinar si la implementación cumple la regla definida.</p>
+      <p data-reveal>Conviene que usted ponga a prueba el criterio construido en este tema antes de cerrar la asignatura, porque la formulación de un problema se aprende formulando y no leyendo sobre formulación.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo) · «Póngase a prueba». Icono de la Nota del Word (destornillador).
+           Solo el párrafo que sigue al título va en el recuadro; el caso va fuera, como en el tema 1. -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:screwdriver"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Póngase a prueba</strong></h4>
+            <p>A continuación, analice una situación en la que deberá aplicar los criterios de delimitación y de construcción del marco teórico para evaluar y corregir una propuesta.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Una colega del programa le comparte el siguiente planteamiento para su trabajo de investigación: «Título: Implementación de <em>fitness functions</em> para mejorar la calidad arquitectónica en una empresa de logística de Arequipa. Problema: la empresa no cuenta con mecanismos automatizados de verificación arquitectónica. Objetivo general: implementar <em>fitness functions</em> que mejoren la calidad arquitectónica del sistema. Marco teórico: se desarrollarán los conceptos de arquitectura de <em>software</em>, calidad de <em>software</em>, <em>fitness functions</em> y arquitectura evolutiva». Con esa información, determine:</p>
+
+      <!-- Lista numerada básica (catálogo) -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Qué elementos de delimitación faltan y cómo los completaría, nombrando la unidad de análisis que propondría.</li>
+        <li>Por qué el objetivo, tal como está redactado, impide que exista algo que comprobar, y cómo lo reformularía sin renunciar al carácter aplicado del trabajo.</li>
+        <li>Qué constructos deberían operacionalizarse y con qué observable concreto lo haría en cada caso, considerando que la empresa ya opera un sistema en producción.</li>
+        <li>Qué protocolo de búsqueda propondría para demostrar el vacío, indicando qué haría si la búsqueda revelara que la pregunta ya fue respondida.</li>
+      </ol>
+
+      <p data-reveal>Contraste su respuesta con la Tabla 5, con la Tabla 6 y con los criterios de aceptación de este tema antes de continuar.</p>
+
+      <!-- Bloque destacado - fondo oscuro (catálogo) · «Transfiera lo aprendido», con su primer párrafo; el que sigue
+           va fuera (como gov-u01-irp tema3). Icono de la Nota del Word (brújula). EDITORIAL · el icono mdi concreto. -->
+      <div class="ova-destacados ova-destacados--oscuro ova-destacados--marca" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:compass-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Transfiera lo aprendido</strong></h4>
+            <p>Cierre la unidad transfiriendo lo aprendido a un contexto distinto del trabajado. Suponga que su organización no es un operador turístico sino una entidad pública regional que presta servicios digitales a la ciudadanía e intercambia información con otras entidades del Estado. Cambian los interesados, los plazos y la naturaleza de la rendición de cuentas: las decisiones arquitectónicas deberán poder explicarse ante órganos de control, las funciones de aptitud tendrán que vigilar obligaciones de interoperabilidad y de protección de datos, y la evaluación arquitectónica involucrará a interesados que no pertenecen a la organización.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>No cambia el método: registrar las decisiones con contexto, alternativas y consecuencias; derivar comprobaciones verificables desde los escenarios acordados; evaluar frente a impulsores priorizados distinguiendo riesgos de puntos de compromiso; describir conforme a la norma con la estructura y las vistas que los interesados necesitan; y, cuando una tensión persista y su respuesta no esté disponible, convertirla en un problema de investigación delimitado con un marco que demuestre el vacío. Ese método es, exactamente, lo que esta unidad le ha entregado y lo que sostiene el tránsito de esta asignatura hacia su trabajo de investigación.</p>
+      <p data-reveal>Compruebe lo aprendido en este tema con la siguiente actividad.</p>
+
+      <!-- Relacionar (catálogo): va al final, en el orden del Word. Llamado: «Instrucción:» del Word. La raya «—» que
+           separa cada par en el Word no se muestra. La letra la pone el componente; la segunda columna va en otro orden
+           para que el ejercicio no quede resuelto. Sin «Acierto:» ni «Error:» en el Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Elementos del protocolo de búsqueda</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en un elemento y después en el que le corresponde. La letra de la izquierda aparecerá en la tarjeta que usted una. Para cambiar una unión, vuelva a hacer clic en uno de los dos elementos.</p>
+      <div class="ova-empar" data-reveal>
+        <div class="ova-empar__col">
+          <button class="ova-empar__item" data-ova-match="A">Pregunta que guía la búsqueda</button>
+          <button class="ova-empar__item" data-ova-match="B">Cadena de búsqueda</button>
+          <button class="ova-empar__item" data-ova-match="C">Periodo cubierto</button>
+          <button class="ova-empar__item" data-ova-match="D">Criterios de inclusión</button>
+          <button class="ova-empar__item" data-ova-match="E">Criterios de exclusión</button>
+        </div>
+        <div class="ova-empar__col">
+          <button class="ova-empar__item" data-ova-match="C">Rango de años y su justificación.</button>
+          <button class="ova-empar__item" data-ova-match="A">El enunciado que la revisión debe ayudar a responder.</button>
+          <button class="ova-empar__item" data-ova-match="E">Qué se descarta y por qué.</button>
+          <button class="ova-empar__item" data-ova-match="B">Términos, sinónimos y operadores empleados, en el idioma de la literatura.</button>
+          <button class="ova-empar__item" data-ova-match="D">Qué se conserva.</button>
+        </div>
+      </div>
+
+<!-- ova:extras -->
+<style>
+  /* Estilo propio de esta pantalla (andina/gov-u03-aca · tema3). No toca el motor ni la piel. */
+  /* 1. Nota y Fuente de las tablas sin cursiva (pedido del cliente, 2026-11-23; el Word no las trae en cursiva)
+        hasta KIT-022 #9. */
+  .ova-apa-tabla__nota, .ova-apa-tabla__fuente { font-style: normal; }
+  /* 2. Subtítulos de etiqueta («Error frecuente», «Criterio de aceptación», «Profundización conceptual»,
+        «Importante», «Contraejemplo») a 40 px arriba y 12 abajo (como gov-u01-irp tema3). */
+  h4.ova-subtitulo.ova-subtitulo--3 { margin: 40px 0 12px !important; }
+  /* 5b. Comparativos: la etiqueta de la segunda tarjeta iba en celeste sobre fondo claro (2,95:1); va en el azul
+         de los controles para que pase AA (revisión del diagramador, 2026-11-29). */
+  .ova-vs__card--alt .ova-vs__card-tag { color: var(--c-acento); }
+  /* 6. Enlace largo de la lectura alternativa: se parte donde haga falta para no desbordar en celular. */
+  a[href="https://faustodelatog.github.io/es/tecnologia/2018/02/27/Funciones-de-Aptitud.html"] { overflow-wrap: anywhere; text-decoration: underline; }
+  @media (max-width: 720px) {
+    /* 3. Las pestañas en píldora se apilan en celular, una por fila y con el rótulo completo (gov-u01-irp tema3). */
+    .ova-tabs--pildoras .ova-tabs__nav { flex-direction: column; flex-wrap: nowrap; overflow: visible; align-items: stretch; }
+    .ova-tabs--pildoras .ova-tabs__btn { width: 100%; white-space: normal; text-align: left; justify-content: flex-start; }
+    /* 4. 01_inf: en celular se ve centrada y sin deslizar, recortada a su franja central: el hexágono con el título y los cinco números con sus puntos a la vista de una vez; las tarjetas
+          laterales, que no se leían, quedan fuera y su texto está en los globos (como gov-u02-sub tema2). */
+    .ova-hotspots--centrada { overflow: hidden !important; padding-bottom: 16px; }
+    .ova-hotspots--centrada .ova-hotspots__img { width: 227%; min-width: 0 !important; margin-left: -65%; }
+  }
+  /* La lupa de la ilustración, en celular, fuera de la esquina del dibujo (como gov-u01-irp). */
+  @media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
+</style>

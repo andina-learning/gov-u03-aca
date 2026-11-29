@@ -1,0 +1,584 @@
+      <header class="ova-screen__head" data-reveal>
+        <!-- Eyebrow: el numeral del tema; título: el del DI (Heading 2), con el numeral en el eyebrow (INSTITUCION §2).
+             Sin lead: este DI no trae propósito del tema; el primer párrafo va como cuerpo (como el tema 1). -->
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Estándares de documentación y evaluación arquitectónica</h1>
+      </header>
+
+      <!-- Párrafo de apertura, literal. La raya del Word es «―» (U+2015): va tal cual en toda la pantalla. -->
+      <p data-reveal>Los mecanismos del tema anterior son internos: el equipo decide qué registra y qué verifica. Eso basta para gobernar, pero no para dos cosas que esta unidad necesita. La primera es evaluar con rigor una arquitectura completa frente a los atributos que el negocio priorizó, actividad que exige método y participantes externos al equipo. La segunda es describir la arquitectura de manera que un lector ajeno ―un auditor, un cliente, un investigador, el jurado de una tesis― pueda entenderla y compararla. Para ambas cosas existen estándares, y trabajarlos es lo que permite que su problema de investigación se formule en un vocabulario compartido.</p>
+      <!-- Ilustración «El lector ajeno» (ilustrador; arquitecto, 2026-11-29). EDITORIAL: el dibujo, el pie y el texto
+           alterno. Guion en insumos/ILUSTRACIONES.md. -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-lector-ajeno.svg" alt="A la izquierda, dentro de un recinto de borde punteado, dos personas del equipo junto a su tablero con un diagrama de cajas y flechas. Una de ellas tiende hacia fuera del recinto una hoja amarilla con ese mismo diagrama. Afuera, cuatro personas la esperan de pie: la primera la recibe y las otras tres miran hacia ella." />
+        <figcaption>Lo que el equipo registra y verifica queda puertas adentro; la descripción de la arquitectura tiene que poder entenderla quien no es del equipo: un auditor, un cliente, un investigador, el jurado de una tesis.</figcaption>
+      </figure>
+
+      <section class="ua-seccion" id="tema2-1" data-reveal>
+        <h2 class="ua-seccion__titulo">2.1 Método ATAM (<em>Architecture Tradeoff Analysis Method</em>) del SEI</h2>
+      </section>
+
+      <!-- «Architecture Tradeoff Analysis Method» trae negrilla y cursiva a la vez en el Word. EDITORIAL · «Software»
+           de «Software Engineering Institute» va en cursiva aunque el Word no la trae (decisión del arquitecto:
+           «software» siempre en cursiva). -->
+      <p data-reveal>El <strong><em>Architecture Tradeoff Analysis Method</em></strong> ―método de análisis de compromisos de arquitectura, en adelante ATAM― es un método de evaluación de arquitecturas desarrollado en el <em>Software</em> Engineering Institute de la Universidad Carnegie Mellon, cuya formulación de referencia fue publicada por Kazman, Klein y Clements (2000) en un informe técnico de acceso libre. Se trata de una fuente cuya antigüedad se justifica porque constituye la descripción pública completa del método, que sigue siendo el referente internacional de evaluación arquitectónica y que el sílabo de la asignatura incorpora como bibliografía obligatoria.</p>
+      <p data-reveal>Su propósito es preciso y conviene enunciarlo con cuidado porque suele malinterpretarse.</p>
+
+      <!-- Banner · fondo oscuro (catálogo): la negrilla es la parte que se enciende. Solo la frase va dentro. -->
+      <div class="ova-banner" data-reveal>
+        <p class="ova-banner__frase">El ATAM <strong>no aprueba ni reprueba</strong> una arquitectura: lo que produce es comprensión.</p>
+      </div>
+
+      <p data-reveal>Revela cómo la arquitectura satisface ―o pone en riesgo― los atributos de calidad que el negocio considera importantes, y hace visibles las tensiones entre ellos. Una organización que espera del ATAM un veredicto quedará defraudada; una que espera un inventario de riesgos priorizado y una comprensión compartida entre negocio y técnica obtendrá exactamente eso.</p>
+      <p data-reveal>El método tiene un rasgo que lo distingue y que conviene apreciar: es <strong>social además de técnico</strong>. Reúne a tres grupos ―el equipo evaluador, los responsables de decisión del proyecto y los interesados del sistema― y buena parte de su valor proviene de que esos grupos conversen de manera estructurada sobre lo que cada uno espera del sistema. En organizaciones donde el área de negocio y el área técnica llevan años sin coincidir en una misma sala, ese efecto suele ser más valioso que el informe final.</p>
+      <p data-reveal>El ATAM se organiza en nueve pasos agrupados en dos fases. Conviene recorrerlos porque el orden no es arbitrario: cada paso produce un insumo del siguiente.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 3 con Nota y Fuente; sin cursiva en Nota y Fuente (ova:extras, al final).
+           La columna «N.º» es una celda del Word: va como celda. Cuatro columnas: en celular se desliza (KIT-012). -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 3</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Pasos del método ATAM, propósito y producto de cada uno</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>N.º</strong></th><th><strong>Paso</strong></th><th><strong>Propósito</strong></th><th><strong>Producto</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Presentar el ATAM</td><td>Alinear expectativas sobre qué produce el método y qué no</td><td>Acuerdo sobre alcance, agenda y participantes</td></tr>
+            <tr><td>2</td><td>Presentar los impulsores del negocio</td><td>Que el responsable del negocio exponga objetivos, restricciones y atributos prioritarios</td><td>Lista de impulsores del negocio priorizada</td></tr>
+            <tr><td>3</td><td>Presentar la arquitectura</td><td>Que el arquitecto describa la solución y sus decisiones principales</td><td>Descripción arquitectónica y supuestos técnicos declarados</td></tr>
+            <tr><td>4</td><td>Identificar los enfoques arquitectónicos</td><td>Reconocer los patrones, tácticas y estilos empleados</td><td>Inventario de enfoques con su ubicación en el sistema</td></tr>
+            <tr><td>5</td><td>Generar el árbol de utilidad de atributos de calidad</td><td>Traducir los impulsores en escenarios concretos y priorizarlos</td><td>Árbol de utilidad con escenarios calificados</td></tr>
+            <tr><td>6</td><td>Analizar los enfoques arquitectónicos</td><td>Examinar cómo los enfoques responden a los escenarios de mayor prioridad</td><td>Riesgos, no riesgos, puntos de sensibilidad y de compromiso</td></tr>
+            <tr><td>7</td><td>Generar y priorizar escenarios con los interesados</td><td>Ampliar el conjunto de escenarios con la mirada de quienes usan y operan el sistema</td><td>Escenarios adicionales priorizados por votación</td></tr>
+            <tr><td>8</td><td>Analizar nuevamente los enfoques arquitectónicos</td><td>Repetir el análisis sobre los escenarios nuevos de mayor prioridad</td><td>Riesgos y puntos adicionales identificados</td></tr>
+            <tr><td>9</td><td>Presentar los resultados</td><td>Consolidar y comunicar los hallazgos a todos los participantes</td><td>Informe con temas de riesgo vinculados a los impulsores del negocio</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> La primera fase prepara el análisis con el equipo del proyecto y suele trabajar los pasos 1 a 6. La segunda incorpora a los interesados, revisa los resultados previos y desarrolla escenarios, análisis y presentación final de los pasos 7 a 9. No se omite el repaso necesario para que los nuevos participantes puedan contrastar la arquitectura.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de Kazman et al. (2000).</p>
+      </figure>
+
+      <p data-reveal>El instrumento central del método es el <strong>árbol de utilidad</strong>. Su función es convertir enunciados generales del negocio en escenarios verificables, que es precisamente la operación que usted aprendió en la unidad 1. La raíz es la utilidad del sistema; el primer nivel son los atributos de calidad priorizados; el segundo, refinamientos de cada atributo; y las hojas son escenarios concretos, cada uno calificado en dos dimensiones: su <strong>importancia para el negocio</strong> y la <strong>dificultad técnica</strong> que supone alcanzarlo, habitualmente en una escala de tres valores. Los escenarios calificados como de alta importancia y alta dificultad son los que se analizan primero, porque concentran el riesgo.</p>
+      <p data-reveal>Las salidas del método merecen precisión terminológica, porque son cuatro y suelen confundirse.</p>
+
+      <!-- Tarjetas que giran (catálogo): «Tarjeta N», «Frente:» y «Reverso:» no se muestran. Frente sin negrilla (en el
+           Word solo la lleva la etiqueta). El Word no trae «Etiqueta:» ni «Responde a:»: el dorso lleva solo el texto.
+           El número y «Toque para girar» los pone la pieza. Llamado: «Instrucción:» del Word.
+           DISEÑO: cuatro tarjetas en 2 × 2 desde 721 px (ova:extras). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Las cuatro salidas del método ATAM</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada una de las tarjetas para conocer su contenido.</p>
+      <div class="ova-giros ova-giros--con-aire" data-reveal>
+        <button type="button" class="ova-giro" aria-pressed="false">
+          <span class="ova-giro__cara ova-giro__frente">
+            <span class="ova-giro__num">01</span>
+            <span class="ova-giro__titulo">Riesgo</span>
+            <span class="ova-giro__pista"><iconify-icon icon="mdi:rotate-3d-variant"></iconify-icon> Toque para girar</span>
+          </span>
+          <span class="ova-giro__cara ova-giro__dorso">
+            <span class="ova-giro__texto">Es una decisión arquitectónica que puede impedir alcanzar un atributo de calidad prioritario.</span>
+          </span>
+        </button>
+        <button type="button" class="ova-giro" aria-pressed="false">
+          <span class="ova-giro__cara ova-giro__frente">
+            <span class="ova-giro__num">02</span>
+            <span class="ova-giro__titulo">No riesgo</span>
+            <span class="ova-giro__pista"><iconify-icon icon="mdi:rotate-3d-variant"></iconify-icon> Toque para girar</span>
+          </span>
+          <span class="ova-giro__cara ova-giro__dorso">
+            <span class="ova-giro__texto">Es una decisión que, bajo los supuestos declarados, sí lo alcanza, y registrarlo importa porque los supuestos pueden cambiar.</span>
+          </span>
+        </button>
+        <button type="button" class="ova-giro" aria-pressed="false">
+          <span class="ova-giro__cara ova-giro__frente">
+            <span class="ova-giro__num">03</span>
+            <span class="ova-giro__titulo">Punto de sensibilidad</span>
+            <span class="ova-giro__pista"><iconify-icon icon="mdi:rotate-3d-variant"></iconify-icon> Toque para girar</span>
+          </span>
+          <span class="ova-giro__cara ova-giro__dorso">
+            <span class="ova-giro__texto">Es una propiedad de uno o más componentes que resulta crítica para alcanzar un atributo determinado: al modificarla, ese atributo se ve afectado de manera significativa.</span>
+          </span>
+        </button>
+        <button type="button" class="ova-giro" aria-pressed="false">
+          <span class="ova-giro__cara ova-giro__frente">
+            <span class="ova-giro__num">04</span>
+            <span class="ova-giro__titulo">Punto de compromiso</span>
+            <span class="ova-giro__pista"><iconify-icon icon="mdi:rotate-3d-variant"></iconify-icon> Toque para girar</span>
+          </span>
+          <span class="ova-giro__cara ova-giro__dorso">
+            <span class="ova-giro__texto">Es una propiedad que constituye punto de sensibilidad para <strong>más de un</strong> atributo, de modo que mejorar uno degrada el otro; ahí es donde la arquitectura obliga a elegir, y es la razón del nombre del método.</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Etiquetas en línea del Word sin rótulo rojo («Ejemplo contextualizado.», «Importante. », «Profundización
+           conceptual.», «Ejercicio desarrollado.», «Situación.», «Procedimiento.», «Alternativa textual en español.»…):
+           párrafo con su negrilla, sin recuadro (arquitecto, 2026-11-25, como el tema 1). -->
+      <p data-reveal><strong>Ejemplo contextualizado.</strong> A continuación, se presenta un caso de aplicación mediante el cual se evidencia cómo el árbol de utilidad y el análisis de enfoques producen un punto de compromiso.</p>
+
+      <!-- Pestañas - línea (catálogo): «Pestaña N» no se muestra. Sin «Título del contenido:» en el Word: el panel no
+           lleva título. Sin «Vincular imagen» en ninguna pestaña: la pieza pone un icono al lado del texto.
+           Llamado: «Instrucción:» del Word. EDITORIAL · los iconos, decorativos. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Un punto de compromiso en la evaluación de Andes Travel</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>Árbol de utilidad</strong></button>
+          <button class="ova-tabs__btn"><strong>Análisis del paso 6</strong></button>
+          <button class="ova-tabs__btn"><strong>Resultado</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><div class="ova-tabs__media">
+            <div><p>En la evaluación de Andes Travel, el impulsor del negocio declarado por la gerencia es sostener la venta durante la temporada alta sin perder exactitud en los cupos. El árbol de utilidad recoge dos ramas. Bajo el atributo de eficiencia de desempeño, el escenario «la consulta de disponibilidad responde en menos de 1,5 segundos en el percentil 95 con la carga máxima histórica incrementada en 50 %» se califica como de alta importancia y alta dificultad. Bajo el atributo de adecuación funcional, el escenario «ninguna venta confirma un cupo que ya fue comprometido por otra reserva» se califica como de alta importancia y dificultad media.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:sitemap-outline"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Al analizar los enfoques en el paso 6, el equipo evaluador examina la decisión de servir la disponibilidad desde una vista materializada actualizada por eventos. El análisis arroja tres cosas. Un no riesgo: bajo el supuesto de que la ventana de propagación se mantenga por debajo de cinco segundos, el escenario de desempeño se satisface. Un punto de sensibilidad: la vigencia de la vista es crítica para el escenario de desempeño, porque reducir la vigencia aumenta la carga sobre el modelo autoritativo. Y un punto de compromiso: esa misma vigencia es crítica también para el escenario de exactitud, en sentido inverso, porque aumentarla incrementa la probabilidad de mostrar un cupo ya tomado.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:text-search"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>La vigencia de la vista es, por tanto, un punto de compromiso entre desempeño y exactitud, y la decisión sobre su valor no puede tomarla el equipo técnico en solitario: debe acordarse con el negocio. Observe el resultado del ejercicio: no se produjo un veredicto sino una decisión que antes estaba oculta en un parámetro de configuración y ahora está sobre la mesa de la gerencia, con sus dos consecuencias explícitas.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:scale-balance"></iconify-icon></div>
+          </div></div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Importante. </strong>Es importante considerar que <strong>la calidad de una evaluación ATAM depende por completo del paso 2</strong>. Si los impulsores del negocio no están priorizados ―si la gerencia responde que todo es importante―, el árbol de utilidad se puebla de escenarios de alta importancia, el análisis pierde foco y el informe final enumera riesgos sin jerarquía. La consecuencia es que la organización invierte varios días de trabajo de personas costosas para obtener una lista que nadie sabrá atender. Antes de convocar una evaluación, exija que el responsable del negocio priorice sus impulsores y acepte por escrito que algunos atributos cederán frente a otros; si esa priorización no puede obtenerse, el momento de evaluar todavía no llegó.</p>
+      <p data-reveal>La versión completa del método supone un esfuerzo considerable: un equipo evaluador de varias personas y entre tres y cinco días de trabajo distribuidos en dos fases. En el ecosistema regional, donde predominan las organizaciones con equipos pequeños, esa inversión rara vez resulta viable, y conviene decir con franqueza cómo se adapta sin desnaturalizarlo. La adaptación responsable conserva cuatro elementos y flexibiliza el resto. Conserva la <strong>priorización explícita de impulsores del negocio</strong> con participación de quien decide; conserva la <strong>construcción del árbol de utilidad</strong> con escenarios calificados en importancia y dificultad; conserva la <strong>separación de roles</strong>, de modo que quien evalúa no sea quien diseñó, aunque para ello deba recurrirse a un arquitecto de otra área o a un par externo; y conserva las <strong>cuatro salidas</strong>, nombradas con precisión.</p>
+      <p data-reveal>Lo que puede flexibilizarse es la duración, el número de participantes y la formalidad del informe. Lo que no puede omitirse sin perder el método es la priorización del negocio y la distinción entre riesgo, punto de sensibilidad y punto de compromiso.</p>
+      <p data-reveal>Conviene detenerse en la preparación, porque el éxito de una evaluación se decide antes de la primera sesión. Tres definiciones deben resolverse por adelantado.</p>
+
+      <!-- Acordeón (catálogo). «Ítem N» no se muestra. Llamado: «Instrucción:» del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Tres definiciones antes de la primera sesión</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Despliegue cada sección para conocer su contenido.</p>
+      <div class="ova-acordeon" data-reveal>
+        <div class="ova-acordeon__item is-open">
+          <button class="ova-acordeon__head"><span><strong>Los roles</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>El equipo evaluador necesita, como mínimo, alguien que conduzca la sesión, alguien que registre de manera literal los hallazgos y al menos un analista con dominio de los atributos de calidad bajo examen; ninguno de ellos debe haber participado en el diseño de la arquitectura evaluada, porque la independencia es la condición que hace creíble el resultado. Los responsables de decisión del proyecto ―el arquitecto y quien gestiona el producto― participan en ambas fases. Los interesados del sistema, que incluyen a quienes lo operan, lo usan y lo mantienen, participan en la segunda.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>El alcance</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Evaluar «el sistema» es inviable en una sesión; evaluar «la estrategia de consistencia entre el contexto de Ventas y el de Facturación frente a los atributos de fiabilidad y adecuación funcional» es abordable. Acotar el alcance no debilita la evaluación: la hace posible.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>La información previa</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>El equipo evaluador debe recibir, con anticipación suficiente, la descripción arquitectónica disponible, los registros de decisión que afectan al alcance acordado y los datos operativos relevantes. Cuando ese material no existe, el propio proceso de reunirlo suele revelar más que la evaluación misma, y conviene advertirlo a la organización antes de comenzar para que no interprete el hallazgo como un fracaso.</p></div></div>
+        </div>
+      </div>
+
+      <p data-reveal>El paso más exigente del método es la construcción del árbol de utilidad, y admite un procedimiento estable que conviene seguir.</p>
+
+      <!-- Listado de pasos vertical (catálogo): seis pasos. «Paso N» no se muestra: el número lo pone la pieza. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Seis pasos para construir el árbol de utilidad</strong></h3>
+      <div class="ova-stepper ova-stepper--lista" data-reveal>
+        <div class="ova-step"><div class="ova-step__num"><span>01</span></div><div class="ova-step__card"><h3><strong>Traduzca impulsores a atributos de calidad</strong></h3><p>Tome los impulsores del negocio priorizados en el paso 2 y traduzca cada uno al atributo de calidad que compromete, usando un modelo de calidad reconocido para nombrarlos, de modo que dos participantes entiendan lo mismo.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>02</span></div><div class="ova-step__card"><h3><strong>Refine cada atributo</strong></h3><p>Refine cada atributo en dos o tres aspectos concretos: la fiabilidad puede refinarse en disponibilidad y recuperabilidad; la mantenibilidad, en modificabilidad y capacidad de prueba.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>03</span></div><div class="ova-step__card"><h3><strong>Formule escenarios para cada refinamiento</strong></h3><p>Para cada refinamiento, formule escenarios con la estructura de seis partes que usted trabajó en la unidad 1, insistiendo en la medida de respuesta; un árbol cuyas hojas son adjetivos no sirve para analizar nada.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>04</span></div><div class="ova-step__card"><h3><strong>Califique cada escenario en dos dimensiones separadas</strong></h3><p>Importancia para el negocio y dificultad técnica; asegúrese de que quien califica la primera sea el responsable del negocio y quien califica la segunda sea el equipo técnico; mezclar ambas calificaciones en una sola persona anula el valor del instrumento.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>05</span></div><div class="ova-step__card"><h3><strong>Priorice los escenarios con los interesados</strong></h3><p>Seleccione los que concentran importancia, incertidumbre o impacto dentro del alcance. Justifique cuáles se analizan primero y cuáles quedan pendientes.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>06</span></div><div class="ova-step__card"><h3><strong>Examine relaciones entre atributos cuando existan</strong></h3><p>No invente un compromiso ni excluya un escenario importante porque su dificultad sea media.</p></div></div>
+      </div>
+
+      <!-- DISEÑO: «Para tener en cuenta» no trae rótulo de componente: va como subtítulo con su párrafo, no como recuadro. -->
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Para tener en cuenta</strong></h4>
+      <p data-reveal>Al conducir una evaluación, tenga en cuenta una condición que suele decidir su utilidad posterior: <strong>cada riesgo identificado debe vincularse a un impulsor del negocio</strong>. El informe que enumera riesgos técnicos sin esa vinculación produce un efecto previsible: la gerencia lo lee, no logra jerarquizarlo y lo archiva. El informe que agrupa los riesgos en temas y muestra, para cada tema, qué objetivo del negocio queda comprometido, produce decisiones. Una práctica que conviene incorporar es cerrar la evaluación convirtiendo los riesgos aceptados en dos artefactos que usted ya domina: un registro de decisión, cuando la organización decide asumir el riesgo con conocimiento de causa, y una función de aptitud, cuando decide vigilarlo de manera continua. Así, la evaluación deja de ser un evento aislado y se integra al gobierno cotidiano.</p>
+
+      <!-- DISEÑO: «Error frecuente» no trae rótulo de componente: va como subtítulo con su párrafo, no como recuadro.
+           En el tema 1 venía dentro del párrafo; aquí el Word lo pone en renglón propio. -->
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Error frecuente</strong></h4>
+      <p data-reveal>En la evaluación de arquitecturas es frecuente encontrar la <strong>confusión entre riesgo y defecto</strong>. El equipo evaluador consigna hallazgos del tipo «el módulo de facturación no maneja correctamente los reintentos» y la organización los recibe como una lista de errores a corregir.</p>
+
+      <!-- Pestañas - línea (catálogo): «Pestaña N» no se muestra. Sin «Vincular imagen»: icono al lado del texto.
+           Llamado: «Instrucción:» del Word. EDITORIAL · los iconos, decorativos (la serie de «Error frecuente» del
+           tema 1). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Error frecuente: la confusión entre riesgo y defecto</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>Por qué ocurre</strong></button>
+          <button class="ova-tabs__btn"><strong>Consecuencias</strong></button>
+          <button class="ova-tabs__btn"><strong>Cómo se detecta</strong></button>
+          <button class="ova-tabs__btn"><strong>Cómo se corrige</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><div class="ova-tabs__media">
+            <div><p>Porque quienes participan provienen de la cultura de la revisión de código, donde el hallazgo es un defecto concreto y verificable.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:help-circle-outline"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Son dos. La primera es que la evaluación se percibe como una auditoría punitiva y el equipo del proyecto se pone a la defensiva, con lo que se pierde el valor conversacional del método. La segunda, más grave, es que los riesgos arquitectónicos verdaderos ―aquellos que no se manifiestan como defecto hoy pero comprometerán un atributo mañana― quedan mezclados con incidencias menores y pierden visibilidad.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-outline"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Revisando la redacción de los hallazgos: un riesgo se enuncia como una decisión arquitectónica que amenaza un atributo priorizado, no como un comportamiento incorrecto del código.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:magnify"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Exigiendo que cada hallazgo se formule con tres elementos ―la decisión, el atributo comprometido y el escenario en que se manifestaría― y derivando los defectos concretos al flujo habitual de corrección, fuera del informe de evaluación.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:wrench-outline"></iconify-icon></div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- DISEÑO: «Criterio de aceptación» no trae rótulo de componente: va como subtítulo con su párrafo, no como recuadro. -->
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Criterio de aceptación</strong></h4>
+      <p data-reveal>Para verificar que una evaluación arquitectónica cumple el estándar esperado, considere los siguientes criterios de aceptación:</p>
+
+      <!-- Lista numerada básica (catálogo): el número lo pone el componente y se ve (el párrafo siguiente remite al «criterio 4») -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Los impulsores del negocio fueron presentados y priorizados por quien tiene autoridad sobre el alcance, y esa priorización consta por escrito.</li>
+        <li>Existe un árbol de utilidad cuyas hojas son escenarios concretos, cada uno calificado en importancia para el negocio y dificultad técnica.</li>
+        <li>El análisis cubre al menos todos los escenarios calificados como de alta importancia y alta dificultad.</li>
+        <li>Los hallazgos se clasifican de manera explícita en riesgos, no riesgos, puntos de sensibilidad y puntos de compromiso, y cada no riesgo declara el supuesto bajo el cual lo es.</li>
+        <li>Los riesgos se agrupan en temas y cada tema se vincula a un impulsor del negocio comprometido.</li>
+        <li>Cada riesgo aceptado se convierte en un registro de decisión o en una función de aptitud con responsable asignado.</li>
+      </ol>
+
+      <p data-reveal>Si el criterio 4 no se cumple ―si el informe presenta una lista indiferenciada de observaciones―, lo que se realizó fue una revisión y no una evaluación ATAM.</p>
+      <p data-reveal><strong>Profundización conceptual.</strong> En ATAM, un riesgo no equivale automáticamente a un defecto. El método busca relacionar decisiones y enfoques arquitectónicos con escenarios de calidad para identificar incertidumbres, sensibilidad y compromisos. Un hallazgo se vuelve útil cuando permite explicar qué atributo priorizado puede verse afectado, qué decisión interviene y qué consecuencia debe discutir la organización.</p>
+      <p data-reveal><strong>Ejercicio desarrollado. Construir un árbol de utilidad mínimo para ATAM.</strong> Esta práctica le permite pasar de una lista genérica de atributos de calidad a escenarios priorizados que puedan ser analizados arquitectónicamente. El foco está en relacionar las prioridades del negocio con la dificultad técnica y utilizar esa relación para identificar riesgos y compromisos.</p>
+      <p data-reveal><strong>Situación.</strong> La gerencia de EPS Qhapaq Yaku declara disponibilidad, seguridad, rendimiento, mantenibilidad, escalabilidad y usabilidad, pero no acepta priorizarlos.</p>
+      <p data-reveal><strong>Procedimiento.</strong></p>
+
+      <!-- Lista numerada básica (catálogo) -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Solicite a los responsables del negocio priorizar los impulsores.</li>
+        <li>Seleccione los atributos con mayor impacto.</li>
+        <li>Refine cada atributo en escenarios concretos.</li>
+        <li>Asigne importancia y dificultad técnica.</li>
+        <li>Identifique riesgos y puntos de compromiso y determine qué decisión arquitectónica los produce.</li>
+      </ol>
+
+      <!-- DISEÑO: «Criterio de aceptación» no trae rótulo de componente: va como subtítulo con su párrafo, no como recuadro. -->
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Criterio de aceptación</strong></h4>
+      <p data-reveal>El árbol contiene escenarios medibles, prioridades acordadas y una relación explícita entre escenario, decisión y hallazgo; no se acepta una lista de atributos sin priorización ni escenarios.</p>
+
+      <!-- Botón de ventana modal (catálogo, KIT-006) · «Solución comentada»; sin «Título de la ventana:» en el Word, la
+           ventana lleva el título del botón. «Título del botón:» y «Texto de la ventana:» no se muestran. En el orden
+           del Word: tres párrafos y después tres viñetas. Sin negrilla en el botón: en el Word solo la lleva la etiqueta. -->
+      <div class="ova-ventana">
+        <button class="ova-btn ova-btn--outline ova-ventana__boton" data-ova-modal-open="solucion-2-1"><iconify-icon icon="mdi:card-text-outline"></iconify-icon> Solución comentada</button>
+        <div class="ova-modal" id="solucion-2-1"><div class="ova-modal__dialog">
+          <div class="ova-modal__head"><h3>Solución comentada</h3><button class="ova-modal__close" data-ova-modal-close aria-label="Cerrar"><iconify-icon icon="mdi:close"></iconify-icon></button></div>
+          <div class="ova-modal__body">
+            <p>Mientras gerencia no priorice, el producto es un árbol candidato, no aprobado.</p>
+            <p>Pregunte qué daños se deben evitar en días de vencimiento y contraste interrupción del servicio, acceso indebido y demora.</p>
+            <p>Para practicar, proponga dos escenarios: consultas del portal con percentil 95 de hasta tres segundos bajo cien sesiones concurrentes, y rechazo y registro de todo acceso sin autorización en esa carga.</p>
+            <ul class="ova-vinetas">
+              <li>Los valores de carga y tiempo son hipótesis didácticas que deben validarse, no datos de EPS.</li>
+              <li>Negocio decide importancia y técnica justifica dificultad. Examine cómo una caché reduce consultas y añade riesgo de datos desactualizados; no concluya que satisface el umbral sin medirlo.</li>
+              <li>Registre el desacuerdo y la evidencia que permitiría cerrar cada prioridad.</li>
+            </ul>
+          </div>
+          <div class="ova-modal__foot"><button class="ova-btn ova-btn--outline" data-ova-modal-close>Cerrar</button></div>
+        </div></div>
+      </div>
+
+      <p data-reveal>El recurso permite observar cómo una arquitectura distribuida se explica a partir de sus decisiones y restricciones. Úselo para practicar la lectura crítica de una descripción arquitectónica y distinguir estructura de justificación.</p>
+
+      <!-- Video (catálogo) · Wikimedia Commons, enlace del Word (https://commons.wikimedia.org/wiki/File:DevSummit2016-Service-oriented-architecture.webm),
+           incrustado con el reproductor de Commons (?embedplayer=yes; arquitecto, 2026-11-29), mismo marco que los del
+           tema 1. «Instrucción:» y «Leyenda:» no se muestran. EDITORIAL · el title del iframe sale del título de la leyenda. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://commons.wikimedia.org/wiki/File:DevSummit2016-Service-oriented-architecture.webm?embedplayer=yes" title="Service-oriented architecture" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Fuente:</strong> Wicke, G. et al. (2016, 5 de enero). <em>Service-oriented architecture</em> [video]. Wikimedia Commons.
+        </figcaption>
+      </figure>
+
+      <p data-reveal><strong>Alternativa textual en español.</strong> Para leer críticamente una descripción, ubique interesados, preocupación, contexto y decisiones. Un diagrama muestra partes y relaciones, pero no basta para explicar una elección: incorpore requisitos, alternativas y consecuencias mediante el ADR correspondiente. En el caso de la unidad, identifique una decisión, la condición que la motiva y una evidencia que falta para evaluarla. El recurso de servicios orienta esta lectura y no demuestra que se haya ejecutado ATAM.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo; el Word lo escribe con raya «–») · «Para reflexionar» (dorado).
+           EDITORIAL · icono del título. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--reflexion">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:head-question-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para reflexionar</strong></h4>
+            <p>¿Qué parte de una arquitectura debe documentarse para que un evaluador pueda entender no solo qué existe, sino por qué existe?</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Después de visualizar el recurso, contraste la idea presentada con el caso de la unidad y registre una decisión, una condición de uso y un riesgo que deba verificarse antes de adoptarla.</p>
+      <p data-reveal>La evaluación exige, en su paso 3, que alguien presente la arquitectura. Eso plantea una pregunta que se ha postergado durante toda la asignatura y que corresponde resolver ahora: ¿qué debe contener una descripción arquitectónica para que resulte evaluable, auditable y comparable?</p>
+
+      <section class="ua-seccion" id="tema2-2" data-reveal>
+        <h2 class="ua-seccion__titulo">2.2 arc42, C4 <em>model</em> e ISO/IEC/IEEE 42010 para documentación de arquitectura</h2>
+      </section>
+
+      <p data-reveal>Este subtema reúne tres instrumentos que suelen presentarse como alternativas y que en realidad operan en niveles distintos y complementarios. Conviene desde el inicio fijar la relación: la norma dice <strong>qué debe contener</strong> una descripción arquitectónica, la plantilla dice <strong>cómo organizarla</strong> y el modelo de vistas dice <strong>cómo representarla</strong>. Confundir esos niveles produce las discusiones estériles del tipo «¿usamos arc42 o C4?», que equivalen a preguntar si conviene usar un índice o un tipo de gráfico.</p>
+      <p data-reveal>Conviene empezar por la norma. <strong>ISO/IEC/IEEE 42010:2022</strong>, titulada <em>Software, systems and enterprise ― Architecture description</em>, especifica requisitos para la estructura y la expresión de una descripción arquitectónica. Su segunda edición, publicada en noviembre de 2022, cancela y reemplaza a la de 2011 tras una revisión técnica, y ese dato importa porque buena parte de la documentación universitaria en circulación sigue citando la versión anterior.</p>
+      <p data-reveal>El aporte central de la norma es una distinción que parece obvia y que en la práctica se incumple todo el tiempo: la <strong>arquitectura</strong> de una entidad ―los conceptos o propiedades fundamentales que la caracterizan― no es lo mismo que la <strong>descripción arquitectónica</strong>, que es el producto de trabajo con el que se expresa esa arquitectura. Un sistema tiene arquitectura, aunque nadie la haya descrito; y una descripción puede estar desactualizada, es decir, expresar una arquitectura que el sistema ya no tiene. Todo el aseguramiento que usted trabajó en el tema 1 existe, en el fondo, para reducir esa brecha.</p>
+      <!-- Ilustración «La arquitectura y su descripción» (ilustrador; arquitecto, 2026-11-29). EDITORIAL: el dibujo, el pie y el texto
+           alterno. Guion en insumos/ILUSTRACIONES.md. -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-arquitectura-y-descripcion.svg" alt="A la izquierda, una hoja con un diagrama de tres cajas unidas por líneas y, en una esquina, el contorno punteado de una caja que no está. A la derecha, el sistema: las mismas tres cajas y una cuarta, amarilla, unida a las demás, que en la hoja no aparece. Debajo, los rótulos: descripción arquitectónica y arquitectura." />
+        <figcaption>La hoja muestra tres piezas y el sistema ya tiene cuatro: la descripción expresa una arquitectura que el sistema ya no tiene.</figcaption>
+      </figure>
+      <p data-reveal>La norma organiza su marco conceptual alrededor de un conjunto de términos que conviene manejar con precisión.</p>
+
+      <!-- Carrusel (catálogo): «Tarjeta N» no se muestra. Llamado: «Instrucción:» del Word. Cinco tarjetas, sin
+           data-ova-visibles. EDITORIAL · iconos decorativos (el Word no los pide). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Términos del marco conceptual de la norma</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Avance por cada apartado con los botones anterior o siguiente, para conocer el contenido.</p>
+      <div class="ova-carrusel ova-carrusel--tarjetas" data-reveal>
+        <div class="ova-carrusel__track-wrap"><div class="ova-carrusel__track">
+          <div class="ova-carrusel__slide"><iconify-icon icon="mdi:shape-outline"></iconify-icon><h4><strong>Entidad de interés</strong></h4><p>Una descripción arquitectónica se construye para una entidad de interés ―<em>entity of interest</em>, término que la segunda edición introdujo en reemplazo de «sistema de interés» para admitir su aplicación a empresas, líneas de producto, servicios y dominios de negocio, y no solo a sistemas―.</p></div>
+          <div class="ova-carrusel__slide"><iconify-icon icon="mdi:account-group-outline"></iconify-icon><h4><strong>Interesados y preocupaciones</strong></h4><p>Esa descripción se dirige a interesados que tienen preocupaciones sobre la entidad.</p></div>
+          <div class="ova-carrusel__slide"><iconify-icon icon="mdi:eye-outline"></iconify-icon><h4><strong>Vistas y puntos de vista</strong></h4><p>Cada preocupación se atiende mediante una o más vistas de arquitectura, y cada vista se construye conforme a un punto de vista que fija las convenciones aplicables: qué preocupaciones atiende, qué tipos de modelo emplea y qué notaciones usa.</p></div>
+          <div class="ova-carrusel__slide"><iconify-icon icon="mdi:border-all-variant"></iconify-icon><h4><strong>Marco de descripción arquitectónica</strong></h4><p>La segunda edición sustituye además el término «marco de arquitectura» por marco de descripción arquitectónica, para distinguirlo de otros marcos como los de evaluación.</p></div>
+          <div class="ova-carrusel__slide"><iconify-icon icon="mdi:source-branch"></iconify-icon><h4><strong>Decisiones y razón de ser</strong></h4><p>De manera decisiva para esta unidad, la norma incorpora entre los contenidos de una descripción las decisiones de arquitectura y su razón de ser, entendida como la explicación o justificación de las decisiones adoptadas y de las alternativas no elegidas.</p></div>
+        </div></div>
+        <div class="ova-carrusel__nav"><div class="ova-carrusel__dots"></div><div class="ova-carrusel__arrows"><button class="ova-carrusel__arrow" data-ova-carrusel-prev aria-label="Anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button><button class="ova-carrusel__arrow" data-ova-carrusel-next aria-label="Siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button></div></div>
+      </div>
+
+      <!-- «Arc42» va con la mayúscula del Word; «software» ya viene en cursiva. -->
+      <p data-reveal>Observe la conexión con el tema anterior, porque no es casual. Lo que la norma denomina razón de ser es exactamente lo que el registro de decisión conserva; los ADR no son una moda paralela al estándar, son una implementación ligera de un requisito que la norma establece.</p>
+      <p data-reveal>Un rasgo que conviene subrayar es lo que la norma deliberadamente <strong>no</strong> hace: no prescribe procesos, ni métodos de arquitectura, ni modelos, ni notaciones, ni herramientas, ni formato de entrega. Fija requisitos sobre el contenido y deja libre la forma. Esa apertura es la que permite que una organización cumpla la norma usando arc42 y C4, o cualquier otra combinación.</p>
+      <p data-reveal>Corresponde ahora pasar a la plantilla. <strong>Arc42</strong>, desarrollada por Gernot Starke y Peter Hruschka, es una estructura de doce secciones para documentar arquitecturas de <em>software</em>, publicada con licencia abierta y disponible sin costo. Su valor no está en su originalidad teórica sino en dos propiedades prácticas: responde a las preguntas que efectivamente hacen los interesados, y su orden ha sido depurado por uso durante años. Las doce secciones son:</p>
+
+      <!-- Lista numerada básica (catálogo): doce ítems; el número se ve (la Figura 1 usa los mismos doce números) -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Introducción y objetivos.</li>
+        <li>Restricciones.</li>
+        <li>Contexto y alcance.</li>
+        <li>Estrategia de solución.</li>
+        <li>Vista de bloques.</li>
+        <li>Vista de ejecución.</li>
+        <li>Vista de despliegue.</li>
+        <li>Conceptos transversales.</li>
+        <li>Decisiones de arquitectura.</li>
+        <li>Requisitos de calidad.</li>
+        <li>Riesgos y deuda técnica.</li>
+        <li>Glosario.</li>
+      </ol>
+
+      <p data-reveal>Conviene notar cómo esa estructura recoge todo lo trabajado en la asignatura: la sección de requisitos de calidad alberga los escenarios de atributo de calidad de la unidad 1; la de conceptos transversales, las decisiones sobre persistencia, manejo de errores y consistencia de la unidad 2; la de decisiones de arquitectura, los registros del tema anterior; y la de riesgos y deuda técnica, las salidas de la evaluación que se acaba de estudiar.</p>
+      <p data-reveal>El tercer instrumento es el <strong>modelo C4</strong>, propuesto por Simon Brown, que organiza la representación visual de una arquitectura en cuatro niveles jerárquicos de abstracción, cada uno con su audiencia.</p>
+
+      <!-- Pestañas (catálogo), en píldora con icono. «Pestaña N» no se muestra. Llamado: «Instrucción:» del Word.
+           EDITORIAL · iconos decorativos (el Word no trae Nota para el agente). En celular se apilan (ova:extras). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Los cuatro niveles del modelo C4</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs ova-tabs--pildoras" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><iconify-icon icon="mdi:earth"></iconify-icon> <strong>Contexto</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:application-outline"></iconify-icon> <strong>Contenedores</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:puzzle-outline"></iconify-icon> <strong>Componentes</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:code-braces"></iconify-icon> <strong>Código</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><p>Sitúa el sistema entre sus usuarios y los sistemas externos con los que interactúa, y se dirige a cualquier interesado, técnico o no.</p></div>
+          <div class="ova-tabs__panel"><p>Representa aplicaciones y almacenes de datos y sus relaciones. No equivale a contenedores Docker ni describe por sí solo réplicas o nodos físicos. Para esto se utiliza un diagrama de despliegue; para interacciones de ejecución puede añadirse un diagrama dinámico.</p></div>
+          <div class="ova-tabs__panel"><p>Descompone un contenedor en sus piezas internas, y se dirige al equipo que lo desarrolla.</p></div>
+          <div class="ova-tabs__panel"><p>Detalla la estructura interna de un componente y rara vez se mantiene a mano, porque las herramientas pueden generarlo.</p></div>
+        </div>
+      </div>
+
+      <p data-reveal>El modelo es independiente de la notación: no exige un lenguaje gráfico específico, solo consistencia entre niveles.</p>
+      <p data-reveal>Para visualizar cómo se articulan los tres instrumentos, la siguiente representación sintetiza la correspondencia entre los conceptos de la norma, las secciones de la plantilla y los niveles del modelo de vistas.</p>
+
+      <!-- Imagen con leyenda (catálogo) · Figura 1: el Word la rotula «Figura», que no está en el catálogo; va como
+           Imagen con leyenda (arquitecto, 2026-11-25; como gov-u01-irp, gov-u02-sub y gov-u03-dcc). Figura del
+           diseñador, tal como llegó. Texto alternativo literal de Accesibilidad_imagenes.docx. «Vincular…», el enlace
+           de Drive y «Leyenda:» no se muestran. Nota y Fuente visibles en el pie, sin cursiva (ova:extras).
+           DISEÑO: en celular conserva 1200 px y se desliza con el indicio de las tablas (ova-figura--desliza y
+           ova-ampliada__lienzo; ova:extras). -->
+      <figure class="ova-figura ova-figura--plana ova-figura--desliza" data-reveal>
+        <div class="ova-figura__hero ova-ampliada__lienzo">
+          <img src="assets/img/curso/01_fig_arquitecturaeingenieriadesoftware.webp"
+               alt="Diagrama de tres columnas que relaciona los conceptos de la norma ISO/IEC/IEEE 42010:2022, las doce secciones de la plantilla arc42 y los niveles del modelo C4: la norma define qué debe contener la descripción, la plantilla cómo organizarla y el modelo cómo representarla." />
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Figura 1.</strong> <em>Correspondencia entre ISO/IEC/IEEE 42010:2022, la plantilla arc42 y los niveles del modelo C4.</em>
+          <p class="ova-figura__nota"><strong>Nota.</strong> La correspondencia no es una equivalencia formal ni una certificación de conformidad: la norma admite cualquier estructura y notación que cumpla sus requisitos de contenido.</p>
+          <p class="ova-figura__nota"><strong>Fuente:</strong> elaboración propia a partir de ISO/IEC/IEEE (2022), Starke y Hruschka (2023) y Brown (2021).</p>
+        </figcaption>
+      </figure>
+
+      <p data-reveal><strong>Profundización conceptual.</strong> Los tres instrumentos cumplen funciones distintas y complementarias: ISO/IEC/IEEE 42010 establece requisitos y conceptos para describir una arquitectura; arc42 ofrece una estructura práctica para organizar esa descripción; y C4 proporciona una estrategia de vistas para comunicar el sistema a distintos niveles de abstracción. No deben presentarse como alternativas excluyentes ni como sinónimos: la norma aporta el marco de conformidad, arc42 organiza y C4 ayuda a representar.</p>
+      <p data-reveal>La pregunta profesional no es cuál de los tres adoptar sino <strong>cuánto documentar</strong>, y la respuesta correcta se deriva de la propia norma: se documenta lo necesario para atender las preocupaciones de los interesados identificados. Esa formulación, que parece abstracta, es operativa y sirve para decidir. Si ningún interesado tiene la preocupación que una sección atiende, esa sección no se escribe. Si un auditor de certificación pregunta cómo se reconstruye la trazabilidad de un lote, esa preocupación exige una vista y un texto; si nadie ha preguntado nunca por el detalle interno de un componente estable, el nivel de código del modelo C4 no se elabora.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 4, cinco columnas: en celular se desliza (KIT-012). -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 4</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Qué aporta cada instrumento y qué decisión resuelve</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Instrumento</strong></th><th><strong>Naturaleza</strong></th><th><strong>Qué aporta</strong></th><th><strong>Qué decisión resuelve</strong></th><th><strong>Límite</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ISO/IEC/IEEE 42010:2022</td><td>Norma internacional</td><td>Requisitos de contenido de la descripción y vocabulario común</td><td>Qué debe estar presente para que la descripción sea completa y evaluable</td><td>No prescribe método, notación ni formato</td></tr>
+            <tr><td>arc42</td><td>Plantilla de licencia abierta</td><td>Estructura de doce secciones con el orden y las preguntas habituales</td><td>Dónde ubicar cada contenido y qué no olvidar</td><td>No indica cómo representar visualmente cada vista</td></tr>
+            <tr><td>Modelo C4</td><td>Conjunto jerárquico de vistas</td><td>Cuatro niveles de abstracción con audiencia definida</td><td>Qué nivel de detalle mostrar a cada interesado</td><td>No cubre decisiones, riesgos ni requisitos de calidad</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Los tres instrumentos son compatibles y habitualmente se usan en conjunto: la norma como criterio de completitud, la plantilla como índice y el modelo de vistas como notación de las secciones estructurales.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de ISO/IEC/IEEE (2022), Starke y Hruschka (2023) y Brown (2021).</p>
+      </figure>
+
+      <!-- DISEÑO: «Importante» no trae rótulo de componente: va como subtítulo con sus dos párrafos, no como recuadro.
+           En 2.1 «Importante. » venía dentro del párrafo: es la forma del Word en cada sitio. -->
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Importante</strong></h4>
+      <p data-reveal>Es primordial considerar que <strong>una descripción arquitectónica sin mecanismo de actualización caduca más rápido de lo que se tarda en escribirla</strong>. La norma distingue la arquitectura de su descripción precisamente porque ambas divergen con el tiempo, y esa divergencia tiene un punto de inflexión peligroso: cuando el equipo descubre que el documento miente, deja de consultarlo, y a partir de entonces la organización tiene el costo de mantenerlo sin ninguno de sus beneficios. La medida que previene esto no es documental sino de gobierno: vincule las secciones más volátiles a comprobaciones automatizadas.</p>
+      <p data-reveal>La vista de bloques puede contrastarse con una función de aptitud que verifique las dependencias declaradas; la sección de decisiones se mantiene sola si los registros se escriben en el flujo de trabajo; los requisitos de calidad se mantienen vivos si sus escenarios se ejecutan periódicamente. Lo que no puede verificarse de manera automatizada conviene escribirlo en el nivel de abstracción más alto posible, porque cuanto más detalle contiene un texto, más rápido envejece.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Para tener en cuenta» (amarillo). Icono de la Nota del Word
+           (calendario con marca). EDITORIAL · el icono mdi concreto. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--alerta">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:calendar-check-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para tener en cuenta</strong></h4>
+            <p>Al describir una arquitectura, tenga en cuenta una práctica que ahorra discusiones recurrentes: <strong>declare explícitamente la audiencia y la fecha de vigencia de cada sección</strong>. Una descripción arquitectónica sirve simultáneamente a públicos con necesidades incompatibles ―la gerencia, el equipo de desarrollo, el personal de operación, un auditor externo, un proveedor― y escribir una sola prosa para todos produce un texto que no sirve a ninguno. Encabezar cada sección con la indicación de a quién va dirigida y desde cuándo rige permite que cada lector encuentre lo suyo y que cualquiera detecte el material caducado. En organizaciones sujetas a auditorías periódicas, como las que operan con certificaciones o con obligaciones sobre datos personales, esa marca de vigencia deja además constancia de la diligencia con que la documentación se mantiene.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DISEÑO: «Error frecuente» no trae rótulo de componente: va como subtítulo con su párrafo, no como recuadro. -->
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Error frecuente</strong></h4>
+      <p data-reveal>En la documentación de arquitecturas es frecuente encontrar la <strong>elaboración completa de los cuatro niveles del modelo C4</strong>, con diagramas de código dibujados a mano para cada componente.</p>
+
+      <!-- Acordeón (catálogo). «Ítem N» no se muestra. Llamado: «Instrucción:» del Word. El cuarto ítem dice
+           «Cómo se previene» (no «se corrige»): literal. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Error frecuente: elaborar los cuatro niveles del modelo C4</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Despliegue cada sección para conocer su contenido.</p>
+      <div class="ova-acordeon" data-reveal>
+        <div class="ova-acordeon__item is-open">
+          <button class="ova-acordeon__head"><span><strong>Por qué ocurre</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Porque el modelo se presenta como un conjunto de cuatro niveles y el equipo asume que los cuatro deben producirse, y porque dibujar es una actividad visible que da sensación de avance.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Consecuencias</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Aparecen al tercer mes: los niveles inferiores quedan desactualizados con el primer cambio, quien los consulta toma decisiones sobre información falsa y el esfuerzo invertido se pierde por completo.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Cómo se detecta</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Comparando la fecha de última modificación de cada diagrama con la del código que representa; una diferencia sostenida indica material muerto.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Cómo se previene</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Aplicando la regla de audiencia: elabore el nivel de contexto siempre, porque sirve a todos los interesados; elabore el de contenedores siempre, porque orienta operación y despliegue; elabore el de componentes solo para los contenedores con densidad de reglas o con rotación frecuente de personal; y no elabore el de código a mano, sino que genérelo cuando alguien lo necesite.</p></div></div>
+        </div>
+      </div>
+
+      <!-- Aquí «Criterio de aceptación.» viene dentro del párrafo: etiqueta en línea. -->
+      <p data-reveal><strong>Criterio de aceptación.</strong> Para verificar que una descripción arquitectónica cumple el estándar esperado, considere los siguientes criterios de aceptación:</p>
+
+      <!-- Lista numerada básica (catálogo): el párrafo siguiente remite al «criterio 2» -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Identifica la entidad descrita, los interesados y las preocupaciones que cada uno tiene sobre ella.</li>
+        <li>Para cada preocupación identificada existe al menos una vista o una sección que la atiende.</li>
+        <li>Cada vista declara el punto de vista que la gobierna, es decir, qué convenciones y tipos de modelo emplea.</li>
+        <li>Las decisiones de arquitectura y su razón de ser están presentes, con las alternativas no elegidas.</li>
+        <li>Cada sección declara su audiencia y su fecha de vigencia.</li>
+        <li>Al menos las secciones estructurales están vinculadas a una comprobación automatizada que detecta su divergencia respecto del sistema real.</li>
+      </ol>
+
+      <p data-reveal>Si el criterio 2 no se cumple ―si existen secciones que ningún interesado necesita o preocupaciones que ninguna sección atiende―, la descripción debe ajustarse antes de publicarse.</p>
+      <p data-reveal><strong>Ejercicio desarrollado. Actualizar una descripción con C4 y arc42 sin duplicar documentación.</strong> Este ejercicio aborda un problema frecuente en organizaciones reales: tener muchos diagramas y, aun así, una descripción arquitectónica que no responde a las necesidades de sus interesados. Usted practicará cómo decidir qué actualizar, dónde ubicar cada información y cómo mantener consistencia entre las distintas vistas y artefactos.</p>
+      <p data-reveal><strong>Situación.</strong> La organización posee una plantilla arc42 y diagramas C4 de cuatro niveles, pero las vistas de ejecución y despliegue tienen veintidós meses sin actualización.</p>
+      <p data-reveal><strong>Procedimiento.</strong></p>
+
+      <!-- Lista numerada básica (catálogo) -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Identifique las vistas que necesitan actualización según los interesados.</li>
+        <li>Determine qué información debe quedar en arc42 y qué información conviene representar en C4.</li>
+        <li>Actualice primero los artefactos que soportan decisiones vigentes.</li>
+        <li>Compruebe coherencia entre texto, diagramas y despliegue.</li>
+        <li>Registre la fecha y responsable de revisión.</li>
+      </ol>
+
+      <!-- DISEÑO: «Criterio de aceptación» no trae rótulo de componente: va como subtítulo con su párrafo, no como recuadro. -->
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><strong>Criterio de aceptación</strong></h4>
+      <p data-reveal>La descripción permite a un interesado encontrar la vista que necesita, mantiene consistencia entre artefactos y declara vigencia y responsable; no se mide la calidad por la cantidad de diagramas.</p>
+
+      <!-- Botón de ventana modal (catálogo, KIT-006) · «Solución comentada», igual que el de 2.1: un párrafo y cinco viñetas. -->
+      <div class="ova-ventana">
+        <button class="ova-btn ova-btn--outline ova-ventana__boton" data-ova-modal-open="solucion-2-2"><iconify-icon icon="mdi:card-text-outline"></iconify-icon> Solución comentada</button>
+        <div class="ova-modal" id="solucion-2-2"><div class="ova-modal__dialog">
+          <div class="ova-modal__head"><h3>Solución comentada</h3><button class="ova-modal__close" data-ova-modal-close aria-label="Cerrar"><iconify-icon icon="mdi:close"></iconify-icon></button></div>
+          <div class="ova-modal__body">
+            <p>Consulte a operación qué escenarios y nodos necesita comprender, y contraste los diagramas con configuración, contratos y flujo actual.</p>
+            <ul class="ova-vinetas">
+              <li>En arc42, actualice la vista de ejecución con un escenario concreto y la de despliegue con nodos e instancias comprobados.</li>
+              <li>Use un diagrama dinámico o de secuencia para el flujo y uno de despliegue para la infraestructura; conserve los niveles C4 estáticos que aporten valor.</li>
+              <li>Enlace los ADR vigentes y evite copiar su texto en varios lugares.</li>
+              <li>Registre fuente, responsable y fecha de contraste.</li>
+              <li>Si una vista antigua sigue siendo correcta, conserve su contenido y documente la revisión.</li>
+            </ul>
+          </div>
+          <div class="ova-modal__foot"><button class="ova-btn ova-btn--outline" data-ova-modal-close>Cerrar</button></div>
+        </div></div>
+      </div>
+
+      <p data-reveal>Con estos dos temas usted domina el instrumental profesional del aseguramiento arquitectónico: sabe registrar decisiones, verificarlas de manera continua, evaluarlas con método y describirlas conforme a estándares reconocidos. Queda el movimiento que da sentido a toda la unidad y que corresponde al resultado de aprendizaje declarado: convertir lo que observa al aplicar este instrumental en un problema de investigación aplicada.</p>
+      <p data-reveal>Compruebe lo aprendido en este tema con la siguiente actividad.</p>
+
+      <!-- Ordenar (catálogo) · DESVIACIÓN DEL DI: el Word numera cada paso («1.» a «9.»); con el número en el texto la
+           actividad se resuelve sola. Van sin él y la pieza numera las posiciones (aprobado por el arquitecto,
+           2026-11-17, como gov-u01-irp y gov-u03-dcc). El desorden inicial lo pone el marcado. Va al final, en el
+           orden del Word. Llamado: «Instrucción:» del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Pasos del método ATAM</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Ordene los elementos y después seleccione «Verificar orden».</p>
+      <ul class="ova-orden" data-reveal>
+        <li class="ova-orden__item" data-ova-order="5"><span class="ova-orden__num">1</span> Generar el árbol de utilidad de atributos de calidad.</li>
+        <li class="ova-orden__item" data-ova-order="2"><span class="ova-orden__num">2</span> Presentar los impulsores del negocio.</li>
+        <li class="ova-orden__item" data-ova-order="8"><span class="ova-orden__num">3</span> Analizar nuevamente los enfoques arquitectónicos.</li>
+        <li class="ova-orden__item" data-ova-order="1"><span class="ova-orden__num">4</span> Presentar el ATAM.</li>
+        <li class="ova-orden__item" data-ova-order="9"><span class="ova-orden__num">5</span> Presentar los resultados.</li>
+        <li class="ova-orden__item" data-ova-order="4"><span class="ova-orden__num">6</span> Identificar los enfoques arquitectónicos.</li>
+        <li class="ova-orden__item" data-ova-order="7"><span class="ova-orden__num">7</span> Generar y priorizar escenarios con los interesados.</li>
+        <li class="ova-orden__item" data-ova-order="3"><span class="ova-orden__num">8</span> Presentar la arquitectura.</li>
+        <li class="ova-orden__item" data-ova-order="6"><span class="ova-orden__num">9</span> Analizar los enfoques arquitectónicos.</li>
+      </ul>
+      <button class="ova-btn ova-btn--primary" data-ova-orden-check data-reveal><iconify-icon icon="mdi:check-bold"></iconify-icon> Verificar orden</button>
+
+<!-- ova:extras -->
+<style>
+  /* Estilo propio de esta pantalla (andina/gov-u03-aca · tema2). No toca el motor ni la piel. */
+  /* 1. Nota y Fuente de las tablas y de la Figura 1 sin cursiva (pedido del cliente, 2026-11-23; el Word no las trae
+        en cursiva) hasta KIT-022 #9. */
+  .ova-apa-tabla__nota, .ova-apa-tabla__fuente { font-style: normal; }
+  .ova-figura__nota { margin: 8px 0 0; font-style: normal; }
+  /* 2. Subtítulos de etiqueta («Para tener en cuenta», «Error frecuente», «Criterio de aceptación», «Importante»)
+        a 40 px arriba y 12 abajo (como gov-u01-irp tema3). */
+  h4.ova-subtitulo.ova-subtitulo--3 { margin: 40px 0 12px !important; }
+  /* 3. Tarjetas que giran: 40 px antes del párrafo siguiente y, con cuatro tarjetas, 2 × 2 desde 721 px (la pieza
+        reparte en tres columnas y dejaba una sola en la segunda fila; la misma regla de gov-u01-dcc tema2 para dos). */
+  .ova-giros--con-aire { margin-bottom: 40px !important; }
+  @media (min-width: 721px) {
+    .ova-giros:has(> .ova-giro:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  /* 3b. El reverso de las tarjetas que giran, centrado en alto: quedaba pegado arriba con un hueco debajo
+         (revisión del diagramador, 2026-11-29). */
+  .ova-giro__dorso { justify-content: center; }
+  /* 4. El título de la lista de pasos, cerca de su pieza (28 px, como gov-u01-dcc). */
+  .ova-rotulo + .ova-stepper { margin-top: 28px !important; }
+  /* 5. Las pestañas en píldora se apilan en celular, una por fila y con el rótulo completo (gov-u01-dcc tema3).
+     6. La Figura 1 del diseñador conserva 1200 px en celular y se desliza, con el indicio de desplazamiento de las
+        tablas (por eso su caja lleva además .ova-ampliada__lienzo). En escritorio no cambia. */
+  .ova-figura--desliza { position: relative; }
+  .ova-figura--desliza .ova-figura__hero img { width: 100%; max-width: 100%; }
+  .ova-figura--desliza .ova-indicio { --ova-indicio-fondo-pieza: var(--bg-app); }
+  @media (max-width: 720px) {
+    .ova-tabs--pildoras .ova-tabs__nav { flex-direction: column; flex-wrap: nowrap; overflow: visible; align-items: stretch; }
+    .ova-tabs--pildoras .ova-tabs__btn { width: 100%; white-space: normal; text-align: left; justify-content: flex-start; }
+    /* 7. La Tabla 4 (cinco columnas) conserva 860 px en celular y se desliza: con columnas de 120 px cada celda
+          se partía en una o dos palabras por línea (revisión del diagramador, 2026-11-29). */
+    .ova-apa-tabla:has(th:nth-child(5)) table { min-width: 860px; }
+    .ova-figura--desliza .ova-figura__hero { overflow-x: auto; }
+    .ova-figura--desliza .ova-figura__hero img { width: 1200px; min-width: 1200px; max-width: none; height: auto; }
+  }
+  /* La lupa de la ilustración, en celular, fuera de la esquina del dibujo (como gov-u01-irp). */
+  @media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
+</style>

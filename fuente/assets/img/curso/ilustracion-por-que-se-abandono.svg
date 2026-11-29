@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img"
+     aria-label="Nueve hojas de registro de decisiones cuelgan en fila de un riel. Después de la novena, el riel sigue con dos pinzas vacías y el contorno punteado de las hojas que faltan. A la derecha, una persona señala el primer hueco y, en su globo, hay un signo de interrogación amarillo.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · gov-u03-aca · tema 3 (apertura, después del párrafo P714)
+       Concepto (DI, P712 y P714): «Ante una tensión, preguntar qué no se sabe.» · «En Andes Travel, el equipo abandonó la
+       práctica de registrar decisiones a los nueve meses. […] observe la pregunta que queda en pie: por qué se abandonó.»
+       Nueve registros (uno por mes), pinzas vacías después, y quien pregunta en lugar de colgar otro.
+       No dibuja la respuesta de arquitecto (quién escribe, cuándo, bajo qué criterio) ni las otras organizaciones.
+       Único amarillo: el signo de la pregunta. Sin texto. Guion en insumos/ILUSTRACIONES.md. -->
+  <defs>
+    <linearGradient id="ilu-por-que-se-abandono-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <clipPath id="ilu-por-que-se-abandono-corte"><rect width="1200" height="400" rx="18"/></clipPath>
+    <filter id="ilu-por-que-se-abandono-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#ilu-por-que-se-abandono-corte)">
+    <rect width="1200" height="400" fill="url(#ilu-por-que-se-abandono-fondo)"/>
+    <circle cx="470" cy="190" r="230" fill="#FFFFFF" opacity=".5"/>
+
+    <!-- el riel -->
+    <rect x="40" y="62" width="930" height="10" rx="5" fill="#1C4578"/>
+
+    <!-- registro 1 -->
+    <rect x="60" y="92" width="66" height="206" rx="9" fill="#FFFFFF" stroke="#00417B" stroke-width="3" filter="url(#ilu-por-que-se-abandono-sombra)"/>
+    <rect x="85" y="54" width="16" height="48" rx="5" fill="#00417B"/>
+    <rect x="70" y="116" width="36" height="9" rx="4.5" fill="#00417B"/>
+    <rect x="70" y="135" width="26" height="12" rx="6" fill="#E8EDF5" stroke="#3A93D0" stroke-width="2"/>
+    <rect x="70" y="158" width="46" height="40" rx="6" fill="#E8EDF5"/>
+    <rect x="67" y="208" width="52" height="28" rx="6" fill="#3A93D0"/>
+    <rect x="74" y="219" width="32" height="6" rx="3" fill="#FFFFFF" opacity=".85"/>
+    <g fill="#00417B" opacity=".4"><rect x="70" y="250" width="44" height="6" rx="3"/><rect x="70" y="264" width="34" height="6" rx="3"/><rect x="70" y="278" width="40" height="6" rx="3"/></g>
+
+    <!-- registro 2 -->
+    <rect x="142" y="92" width="66" height="206" rx="9" fill="#FFFFFF" stroke="#00417B" stroke-width="3" filter="url(#ilu-por-que-se-abandono-sombra)"/>
+    <rect x="167" y="54" width="16" height="48" rx="5" fill="#00417B"/>
+    <rect x="152" y="116" width="36" height="9" rx="4.5" fill="#00417B"/>
+    <rect x="152" y="135" width="26" height="12" rx="6" fill="#E8EDF5" stroke="#3A93D0" stroke-width="2"/>
+    <rect x="152" y="158" width="46" height="40" rx="6" fill="#E8EDF5"/>
+    <rect x="149" y="208" width="52" height="28" rx="6" fill="#3A93D0"/>
+    <rect x="156" y="219" width="32" height="6" rx="3" fill="#FFFFFF" opacity=".85"/>
+    <g fill="#00417B" opacity=".4"><rect x="152" y="250" width="44" height="6" rx="3"/><rect x="152" y="264" width="34" height="6" rx="3"/><rect x="152" y="278" width="40" height="6" rx="3"/></g>
+
+    <!-- registro 3 -->
+    <rect x="224" y="92" width="66" height="206" rx="9" fill="#FFFFFF" stroke="#00417B" stroke-width="3" filter="url(#ilu-por-que-se-abandono-sombra)"/>
+    <rect x="249" y="54" width="16" height="48" rx="5" fill="#00417B"/>
+    <rect x="234" y="116" width="36" height="9" rx="4.5" fill="#00417B"/>
+    <rect x="234" y="135" width="26" height="12" rx="6" fill="#E8EDF5" stroke="#3A93D0" stroke-width="2"/>
+    <rect x="234" y="158" width="46" height="40" rx="6" fill="#E8EDF5"/>
+    <rect x="231" y="208" width="52" height="28" rx="6" fill="#3A93D0"/>
+    <rect x="238" y="219" width="32" height="6" rx="3" fill="#FFFFFF" opacity=".85"/>
+    <g fill="#00417B" opacity=".4"><rect x="234" y="250" width="44" height="6" rx="3"/><rect x="234" y="264" width="34" height="6" rx="3"/><rect x="234" y="278" width="40" height="6" rx="3"/></g>
+
+    <!-- registro 4 -->
+    <rect x="306" y="92" width="66" height="206" rx="9" fill="#FFFFFF" stroke="#00417B" stroke-width="3" filter="url(#ilu-por-que-se-abandono-sombra)"/>
+    <rect x="331" y="54" width="16" height="48" rx="5" fill="#00417B"/>
+    <rect x="316" y="116" width="36" height="9" rx="4.5" fill="#00417B"/>
+    <rect x="316" y="135" width="26" height="12" rx="6" fill="#E8EDF5" stroke="#3A93D0" stroke-width="2"/>
+    <rect x="316" y="158" width="46" height="40" rx="6" fill="#E8EDF5"/>
+    <rect x="313" y="208" width="52" height="28" rx="6" fill="#3A93D0"/>
+    <rect x="320" y="219" width="32" height="6" rx="3" fill="#FFFFFF" opacity=".85"/>
+    <g fill="#00417B" opacity=".4"><rect x="316" y="250" width="44" height="6" rx="3"/><rect x="316" y="264" width="34" height="6" rx="3"/><rect x="316" y="278" width="40" height="6" rx="3"/></g>
+
+    <!-- registro 5 -->
+    <rect x="388" y="92" width="66" height="206" rx="9" fill="#FFFFFF" stroke="#00417B" stroke-width="3" filter="url(#ilu-por-que-se-abandono-sombra)"/>
+    <rect x="413" y="54" width="16" height="48" rx="5" fill="#00417B"/>
+    <rect x="398" y="116" width="36" height="9" rx="4.5" fill="#00417B"/>
+    <rect x="398" y="135" width="26" height="12" rx="6" fill="#E8EDF5" stroke="#3A93D0" stroke-width="2"/>
+    <rect x="398" y="158" width="46" height="40" rx="6" fill="#E8EDF5"/>
+    <rect x="395" y="208" width="52" height="28" rx="6" fill="#3A93D0"/>
+    <rect x="402" y="219" width="32" height="6" rx="3" fill="#FFFFFF" opacity=".85"/>
+    <g fill="#00417B" opacity=".4"><rect x="398" y="250" width="44" height="6" rx="3"/><rect x="398" y="264" width="34" height="6" rx="3"/><rect x="398" y="278" width="40" height="6" rx="3"/></g>
+
+    <!-- registro 6 -->
+    <rect x="470" y="92" width="66" height="206" rx="9" fill="#FFFFFF" stroke="#00417B" stroke-width="3" filter="url(#ilu-por-que-se-abandono-sombra)"/>
+    <rect x="495" y="54" width="16" height="48" rx="5" fill="#00417B"/>
+    <rect x="480" y="116" width="36" height="9" rx="4.5" fill="#00417B"/>
+    <rect x="480" y="135" width="26" height="12" rx="6" fill="#E8EDF5" stroke="#3A93D0" stroke-width="2"/>
+    <rect x="480" y="158" width="46" height="40" rx="6" fill="#E8EDF5"/>
+    <rect x="477" y="208" width="52" height="28" rx="6" fill="#3A93D0"/>
+    <rect x="484" y="219" width="32" height="6" rx="3" fill="#FFFFFF" opacity=".85"/>
+    <g fill="#00417B" opacity=".4"><rect x="480" y="250" width="44" height="6" rx="3"/><rect x="480" y="264" width="34" height="6" rx="3"/><rect x="480" y="278" width="40" height="6" rx="3"/></g>
+
+    <!-- registro 7 -->
+    <rect x="552" y="92" width="66" height="206" rx="9" fill="#FFFFFF" stroke="#00417B" stroke-width="3" filter="url(#ilu-por-que-se-abandono-sombra)"/>
+    <rect x="577" y="54" width="16" height="48" rx="5" fill="#00417B"/>
+    <rect x="562" y="116" width="36" height="9" rx="4.5" fill="#00417B"/>
+    <rect x="562" y="135" width="26" height="12" rx="6" fill="#E8EDF5" stroke="#3A93D0" stroke-width="2"/>
+    <rect x="562" y="158" width="46" height="40" rx="6" fill="#E8EDF5"/>
+    <rect x="559" y="208" width="52" height="28" rx="6" fill="#3A93D0"/>
+    <rect x="566" y="219" width="32" height="6" rx="3" fill="#FFFFFF" opacity=".85"/>
+    <g fill="#00417B" opacity=".4"><rect x="562" y="250" width="44" height="6" rx="3"/><rect x="562" y="264" width="34" height="6" rx="3"/><rect x="562" y="278" width="40" height="6" rx="3"/></g>
+
+    <!-- registro 8 -->
+    <rect x="634" y="92" width="66" height="206" rx="9" fill="#FFFFFF" stroke="#00417B" stroke-width="3" filter="url(#ilu-por-que-se-abandono-sombra)"/>
+    <rect x="659" y="54" width="16" height="48" rx="5" fill="#00417B"/>
+    <rect x="644" y="116" width="36" height="9" rx="4.5" fill="#00417B"/>
+    <rect x="644" y="135" width="26" height="12" rx="6" fill="#E8EDF5" stroke="#3A93D0" stroke-width="2"/>
+    <rect x="644" y="158" width="46" height="40" rx="6" fill="#E8EDF5"/>
+    <rect x="641" y="208" width="52" height="28" rx="6" fill="#3A93D0"/>
+    <rect x="648" y="219" width="32" height="6" rx="3" fill="#FFFFFF" opacity=".85"/>
+    <g fill="#00417B" opacity=".4"><rect x="644" y="250" width="44" height="6" rx="3"/><rect x="644" y="264" width="34" height="6" rx="3"/><rect x="644" y="278" width="40" height="6" rx="3"/></g>
+
+    <!-- registro 9 -->
+    <rect x="716" y="92" width="66" height="206" rx="9" fill="#FFFFFF" stroke="#00417B" stroke-width="3" filter="url(#ilu-por-que-se-abandono-sombra)"/>
+    <rect x="741" y="54" width="16" height="48" rx="5" fill="#00417B"/>
+    <rect x="726" y="116" width="36" height="9" rx="4.5" fill="#00417B"/>
+    <rect x="726" y="135" width="26" height="12" rx="6" fill="#E8EDF5" stroke="#3A93D0" stroke-width="2"/>
+    <rect x="726" y="158" width="46" height="40" rx="6" fill="#E8EDF5"/>
+    <rect x="723" y="208" width="52" height="28" rx="6" fill="#3A93D0"/>
+    <rect x="730" y="219" width="32" height="6" rx="3" fill="#FFFFFF" opacity=".85"/>
+    <g fill="#00417B" opacity=".4"><rect x="726" y="250" width="44" height="6" rx="3"/><rect x="726" y="264" width="34" height="6" rx="3"/><rect x="726" y="278" width="40" height="6" rx="3"/></g>
+
+    <!-- después del noveno: pinzas vacías, la práctica abandonada -->
+    <rect x="798" y="92" width="66" height="206" rx="9" fill="#FFFFFF" fill-opacity=".35" stroke="#00417B" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" opacity=".6"/>
+    <rect x="823" y="54" width="16" height="48" rx="5" fill="#00417B" opacity=".45"/>
+    <rect x="880" y="92" width="66" height="206" rx="9" fill="#FFFFFF" fill-opacity=".35" stroke="#00417B" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" opacity=".6"/>
+    <rect x="905" y="54" width="16" height="48" rx="5" fill="#00417B" opacity=".45"/>
+
+    <!-- ══ Quien pregunta: no cuelga otro registro, señala el hueco ══ -->
+    <circle cx="1070" cy="206" r="24" fill="#FFFFFF" stroke="#1C4578" stroke-width="6"/>
+    <path d="M1046 204A24 24 0 0 1 1092 192Q1076 200 1046 204Z" fill="#1C4578"/>
+    <path d="M1034 400V270Q1034 236 1070 236Q1106 236 1106 270V400Z" fill="#1C4578"/>
+    <path d="M1044 268L962 214" stroke="#1C4578" stroke-width="13" stroke-linecap="round"/>
+
+    <!-- el globo con la pregunta · ÚNICO AMARILLO -->
+    <g filter="url(#ilu-por-que-se-abandono-sombra)" fill="#FFFFFF">
+      <rect x="1010" y="34" width="140" height="112" rx="18"/>
+      <path d="M1058 144L1066 172L1084 144Z"/>
+    </g>
+    <path d="M1062 76A18 18 0 1 1 1080 94V106" fill="none" stroke="#F0B443" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1080" cy="124" r="6.5" fill="#F0B443"/>
+  </g>
+</svg>

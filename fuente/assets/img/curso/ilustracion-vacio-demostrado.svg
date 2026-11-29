@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img"
+     aria-label="Un estante con tres compartimentos. En el primero, marcado con un grafo de ramas de código, hay diez documentos; en el segundo, marcado con un edificio, hay uno solo; el tercero, marcado con un calendario, está vacío y lleva un marco amarillo. Una persona lo señala.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · gov-u03-aca · tema 3 (cuerpo · 3.2, después de P942)
+       Concepto (DI, P942): «el vacío debe demostrarse, no declararse» · «la búsqueda identificó once estudios empíricos
+       sobre adopción de registros de decisión; diez analizan proyectos de código abierto y uno estudia una organización
+       industrial; ninguno examina la continuidad de la práctica después del primer año».
+       Diez, uno y ninguno, contables. No dibuja el protocolo (Tabla 6) ni los cuatro movimientos (pasos).
+       Único amarillo: el compartimento vacío. Sin texto. Guion en insumos/ILUSTRACIONES.md. -->
+  <defs>
+    <linearGradient id="ilu-vacio-demostrado-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <clipPath id="ilu-vacio-demostrado-corte"><rect width="1200" height="400" rx="18"/></clipPath>
+    <filter id="ilu-vacio-demostrado-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#ilu-vacio-demostrado-corte)">
+    <rect width="1200" height="400" fill="url(#ilu-vacio-demostrado-fondo)"/>
+    <circle cx="480" cy="200" r="240" fill="#FFFFFF" opacity=".5"/>
+
+    <!-- ══ El estante: el resultado de la búsqueda, repartido ══ -->
+    <rect x="60" y="56" width="850" height="296" rx="16" fill="#FFFFFF" stroke="#00417B" stroke-width="3" filter="url(#ilu-vacio-demostrado-sombra)"/>
+    <g fill="#E8EDF5">
+      <rect x="78" y="74" width="330" height="260" rx="10"/>
+      <rect x="424" y="74" width="226" height="260" rx="10"/>
+    </g>
+    <!-- compartimento vacío · ÚNICO AMARILLO -->
+    <rect x="668" y="76" width="222" height="256" rx="10" fill="#F0B443" fill-opacity=".14" stroke="#F0B443" stroke-width="6"/>
+
+    <!-- marcas de cada compartimento -->
+    <g fill="#FFFFFF"><rect x="94" y="88" width="64" height="44" rx="10"/><rect x="440" y="88" width="64" height="44" rx="10"/><rect x="684" y="90" width="64" height="44" rx="10"/></g>
+    <!-- proyectos de código abierto: ramas -->
+    <g fill="none" stroke="#00417B" stroke-width="3" stroke-linecap="round">
+      <path d="M112 100V120"/><path d="M112 114Q112 106 126 106H134"/>
+    </g>
+    <g fill="#00417B"><circle cx="112" cy="99" r="4.5"/><circle cx="112" cy="121" r="4.5"/><circle cx="138" cy="106" r="4.5"/></g>
+    <!-- organización industrial: edificio -->
+    <rect x="460" y="98" width="24" height="26" rx="2" fill="#00417B"/>
+    <g fill="#FFFFFF"><rect x="465" y="103" width="5" height="5"/><rect x="474" y="103" width="5" height="5"/><rect x="465" y="112" width="5" height="5"/><rect x="474" y="112" width="5" height="5"/></g>
+    <!-- después del primer año: calendario -->
+    <rect x="703" y="101" width="26" height="24" rx="4" fill="none" stroke="#00417B" stroke-width="3"/>
+    <path d="M703 109H729M710 97V103M722 97V103" stroke="#00417B" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- diez estudios -->
+    <g>
+      <rect x="96" y="150" width="44" height="60" rx="6" fill="#FFFFFF" stroke="#00417B" stroke-width="2.5"/>
+      <rect x="104" y="160" width="22" height="6" rx="3" fill="#00417B"/>
+      <g fill="#00417B" opacity=".4"><rect x="104" y="174" width="28" height="5" rx="2.5"/><rect x="104" y="185" width="24" height="5" rx="2.5"/><rect x="104" y="196" width="28" height="5" rx="2.5"/></g>
+      <rect x="156" y="150" width="44" height="60" rx="6" fill="#FFFFFF" stroke="#00417B" stroke-width="2.5"/>
+      <rect x="164" y="160" width="22" height="6" rx="3" fill="#00417B"/>
+      <g fill="#00417B" opacity=".4"><rect x="164" y="174" width="28" height="5" rx="2.5"/><rect x="164" y="185" width="24" height="5" rx="2.5"/><rect x="164" y="196" width="28" height="5" rx="2.5"/></g>
+      <rect x="216" y="150" width="44" height="60" rx="6" fill="#FFFFFF" stroke="#00417B" stroke-width="2.5"/>
+      <rect x="224" y="160" width="22" height="6" rx="3" fill="#00417B"/>
+      <g fill="#00417B" opacity=".4"><rect x="224" y="174" width="28" height="5" rx="2.5"/><rect x="224" y="185" width="24" height="5" rx="2.5"/><rect x="224" y="196" width="28" height="5" rx="2.5"/></g>
+      <rect x="276" y="150" width="44" height="60" rx="6" fill="#FFFFFF" stroke="#00417B" stroke-width="2.5"/>
+      <rect x="284" y="160" width="22" height="6" rx="3" fill="#00417B"/>
+      <g fill="#00417B" opacity=".4"><rect x="284" y="174" width="28" height="5" rx="2.5"/><rect x="284" y="185" width="24" height="5" rx="2.5"/><rect x="284" y="196" width="28" height="5" rx="2.5"/></g>
+      <rect x="336" y="150" width="44" height="60" rx="6" fill="#FFFFFF" stroke="#00417B" stroke-width="2.5"/>
+      <rect x="344" y="160" width="22" height="6" rx="3" fill="#00417B"/>
+      <g fill="#00417B" opacity=".4"><rect x="344" y="174" width="28" height="5" rx="2.5"/><rect x="344" y="185" width="24" height="5" rx="2.5"/><rect x="344" y="196" width="28" height="5" rx="2.5"/></g>
+      <rect x="96" y="236" width="44" height="60" rx="6" fill="#FFFFFF" stroke="#00417B" stroke-width="2.5"/>
+      <rect x="104" y="246" width="22" height="6" rx="3" fill="#00417B"/>
+      <g fill="#00417B" opacity=".4"><rect x="104" y="260" width="28" height="5" rx="2.5"/><rect x="104" y="271" width="24" height="5" rx="2.5"/><rect x="104" y="282" width="28" height="5" rx="2.5"/></g>
+      <rect x="156" y="236" width="44" height="60" rx="6" fill="#FFFFFF" stroke="#00417B" stroke-width="2.5"/>
+      <rect x="164" y="246" width="22" height="6" rx="3" fill="#00417B"/>
+      <g fill="#00417B" opacity=".4"><rect x="164" y="260" width="28" height="5" rx="2.5"/><rect x="164" y="271" width="24" height="5" rx="2.5"/><rect x="164" y="282" width="28" height="5" rx="2.5"/></g>
+      <rect x="216" y="236" width="44" height="60" rx="6" fill="#FFFFFF" stroke="#00417B" stroke-width="2.5"/>
+      <rect x="224" y="246" width="22" height="6" rx="3" fill="#00417B"/>
+      <g fill="#00417B" opacity=".4"><rect x="224" y="260" width="28" height="5" rx="2.5"/><rect x="224" y="271" width="24" height="5" rx="2.5"/><rect x="224" y="282" width="28" height="5" rx="2.5"/></g>
+      <rect x="276" y="236" width="44" height="60" rx="6" fill="#FFFFFF" stroke="#00417B" stroke-width="2.5"/>
+      <rect x="284" y="246" width="22" height="6" rx="3" fill="#00417B"/>
+      <g fill="#00417B" opacity=".4"><rect x="284" y="260" width="28" height="5" rx="2.5"/><rect x="284" y="271" width="24" height="5" rx="2.5"/><rect x="284" y="282" width="28" height="5" rx="2.5"/></g>
+      <rect x="336" y="236" width="44" height="60" rx="6" fill="#FFFFFF" stroke="#00417B" stroke-width="2.5"/>
+      <rect x="344" y="246" width="22" height="6" rx="3" fill="#00417B"/>
+      <g fill="#00417B" opacity=".4"><rect x="344" y="260" width="28" height="5" rx="2.5"/><rect x="344" y="271" width="24" height="5" rx="2.5"/><rect x="344" y="282" width="28" height="5" rx="2.5"/></g>
+    </g>
+    <!-- un estudio -->
+    <g>
+      <rect x="515" y="236" width="44" height="60" rx="6" fill="#FFFFFF" stroke="#00417B" stroke-width="2.5"/>
+      <rect x="523" y="246" width="22" height="6" rx="3" fill="#00417B"/>
+      <g fill="#00417B" opacity=".4"><rect x="523" y="260" width="28" height="5" rx="2.5"/><rect x="523" y="271" width="24" height="5" rx="2.5"/><rect x="523" y="282" width="28" height="5" rx="2.5"/></g>
+    </g>
+
+    <!-- ══ Quien demuestra el vacío: lo señala ══ -->
+    <circle cx="1040" cy="170" r="24" fill="#FFFFFF" stroke="#1C4578" stroke-width="6"/>
+    <path d="M1016 168A24 24 0 0 1 1062 156Q1046 164 1016 168Z" fill="#1C4578"/>
+    <path d="M1004 400V234Q1004 200 1040 200Q1076 200 1076 234V400Z" fill="#1C4578"/>
+    <path d="M1014 232L928 206" stroke="#1C4578" stroke-width="13" stroke-linecap="round"/>
+  </g>
+</svg>

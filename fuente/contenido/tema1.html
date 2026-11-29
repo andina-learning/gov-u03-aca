@@ -1,0 +1,557 @@
+      <header class="ova-screen__head" data-reveal>
+        <!-- Eyebrow: el numeral del tema; título: el del DI (Heading 2), con el numeral en el eyebrow (INSTITUCION §2).
+             Sin lead: este DI no trae propósito del tema; el primer párrafo va como cuerpo (como gov-u01-irp). -->
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Aseguramiento de la calidad arquitectónica</h1>
+      </header>
+
+      <!-- Dos párrafos de apertura, literales. El segundo («Se retoma aquí el caso…») va tal como viene
+           (error de origen P1, cerrado por el arquitecto: literal). -->
+      <p data-reveal>Conviene comenzar por nombrar el problema que estos mecanismos resuelven, porque es un problema que toda organización con sistemas de más de cinco años reconoce de inmediato. En un sistema maduro conviven dos clases de conocimiento. Una está en el código y puede leerse: qué hace el sistema y cómo está estructurado. La otra no está en ninguna parte y solo vive en la memoria de quienes participaron: <strong>por qué</strong> tiene esa estructura, qué alternativas se descartaron y qué se sacrificó al elegir. Esa segunda clase se evapora con la rotación del personal, y su pérdida tiene un costo concreto que usted habrá pagado alguna vez: un equipo nuevo encuentra una solución que le parece innecesariamente compleja, la simplifica, y reintroduce el problema que esa complejidad estaba conteniendo.</p>
+      <!-- Ilustración «El porqué se va» (ilustrador; arquitecto, 2026-11-29). EDITORIAL: el dibujo, el pie y el texto
+           alterno. Guion en insumos/ILUSTRACIONES.md. -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-el-porque-se-va.svg" alt="A la izquierda, una persona lee una pantalla que se queda sobre el escritorio: muestra renglones de código y un esquema de cajas unidas por líneas. A la derecha, otra persona, de espaldas y con mochila, sale por una puerta; sobre su cabeza va un globo amarillo de pensamiento con tres alternativas: una elegida y dos tachadas." />
+        <figcaption>Lo que el sistema hace y cómo está estructurado queda en el código; el porqué, con las alternativas que se descartaron, vive en la memoria de quien participó y se va con esa persona.</figcaption>
+      </figure>
+      <p data-reveal>Se retoma aquí el caso. Andes Travel tiene hoy veintidós decisiones registradas y nueve meses sin registrar ninguna; tres servicios nuevos cuya conformidad con la regla de dependencia nadie ha verificado; y una revisión de arquitectura que se celebró hace más de un año sin producir acuerdos escritos. Los tres síntomas describen lo mismo desde ángulos distintos: la arquitectura dejó de estar gobernada. Este tema entrega los dos mecanismos que la gobiernan.</p>
+
+      <section class="ua-seccion" id="tema1-1" data-reveal>
+        <h2 class="ua-seccion__titulo">1.1 <em>Architecture Decision Records</em> (ADR): formato original de Nygard</h2>
+      </section>
+
+      <!-- La raya del Word es «―» (U+2015): va tal cual. -->
+      <p data-reveal>Un <strong>registro de decisión arquitectónica</strong> ―<em>Architecture Decision Record</em> o ADR― es un documento breve que consigna una decisión de arquitectura junto con el contexto que la motivó y las consecuencias que produce. El formato que la industria adoptó como referencia fue propuesto por Michael Nygard (2011) en una entrada de blog que se convirtió en estándar de hecho; se trata de una fuente cuya antigüedad se justifica porque define el formato original que el sílabo de esta asignatura adopta expresamente y porque las variantes posteriores son extensiones suyas.</p>
+      <p data-reveal>La propuesta parte de un diagnóstico y de una restricción práctica. Los documentos extensos de arquitectura pueden resultar difíciles de consultar y mantener, especialmente cuando los integrantes del equipo necesitan comprender decisiones puntuales sin revisar una descripción global del sistema. Por ello, se propone registrar cada decisión arquitectónica en un documento breve, numerado de manera correlativa, escrito en texto plano y versionado junto al código que la decisión afecta.</p>
+      <p data-reveal>La restricción práctica es mantener un registro proporcional a la importancia de cada decisión, que pueda revisarse y consultarse dentro del flujo de trabajo del equipo. Para ello, conviene acordar una plantilla breve y evaluar periódicamente el esfuerzo real que exige mantenerla, procurando que la documentación aporte valor sin convertirse en una carga operativa.</p>
+
+      <!-- Bloque destacado - simple (catálogo) · «Profundización conceptual». Sin icono. -->
+      <div class="ova-destacado ova-destacado--sin-icono" data-reveal>
+        <div>
+          <h4 class="ova-destacado__titulo"><strong>Profundización conceptual</strong></h4>
+          <p>El valor del ADR no está en documentar todo el sistema, sino en preservar el razonamiento que acompaña una decisión arquitectónica. Por eso, el artefacto debe ser suficientemente breve para mantenerse vigente y suficientemente explícito para permitir que otra persona reconstruya el contexto, la elección y sus consecuencias. La brevedad es una condición de sostenibilidad; la trazabilidad es la condición de utilidad.</p>
+        </div>
+      </div>
+
+      <p data-reveal>El formato original consta de cinco secciones, y conviene desarrollarlas con precisión porque cada una cumple una función distinta.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 1 con Nota y Fuente; sin cursiva en Nota y Fuente (ova:extras, al final) -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 1</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Secciones del formato original de registro de decisión arquitectónica</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Sección</strong></th><th><strong>Qué contiene</strong></th><th><strong>Función que cumple</strong></th><th><strong>Falla frecuente en su redacción</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Título</td><td>Frase corta que nombra la decisión, precedida del número correlativo</td><td>Permite localizar la decisión en un listado sin abrir el documento</td><td>Títulos que nombran el problema y no la decisión adoptada</td></tr>
+            <tr><td>Estado</td><td>Propuesta, aceptada, obsoleta o reemplazada por otro registro</td><td>Indica si la decisión rige hoy y permite seguir su evolución</td><td>Registros sin estado, que obligan a leer el contenido para saber si aplican</td></tr>
+            <tr><td>Contexto</td><td>Fuerzas en juego: requisitos, restricciones, datos y tensiones existentes al momento de decidir</td><td>Permite que un lector futuro evalúe si el contexto cambió</td><td>Contexto redactado como justificación de la decisión ya tomada</td></tr>
+            <tr><td>Decisión</td><td>Lo que se decidió, en voz activa y en una o dos frases</td><td>Fija el compromiso sin ambigüedad</td><td>Decisiones enunciadas como intención o como recomendación</td></tr>
+            <tr><td>Consecuencias</td><td>Lo que resulta de la decisión: lo favorable, lo desfavorable y lo neutro</td><td>Hace explícito el costo asumido y el trabajo que la decisión genera</td><td>Consecuencias que solo enumeran ventajas</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> El formato admite extensiones ―alternativas evaluadas, mecanismo de verificación, autores― siempre que se mantenga la brevedad; lo que no admite es prescindir de alguna de las cinco secciones originales.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de Nygard (2011).</p>
+      </figure>
+
+      <p data-reveal>Observe el <strong>estado</strong>, porque contiene la propiedad más importante del artefacto y la que más equipos incumplen.</p>
+
+      <!-- Banner · fondo claro (catálogo): la negrilla es la parte que se enciende. -->
+      <div class="ova-banner ova-banner--claro" data-reveal>
+        <p class="ova-banner__frase">Un registro aceptado es <strong>inmutable</strong>: no se edita.</p>
+      </div>
+
+      <p data-reveal>Si la decisión cambia, se escribe un registro nuevo que la reemplaza, y el antiguo pasa a estado «reemplazada por ADR-0xx», conservando su texto original. La razón no es formalista. El valor del conjunto de registros está en que permite reconstruir el razonamiento de la organización a lo largo del tiempo: por qué se eligió algo, qué se aprendió y por qué se cambió. Editar el registro anterior destruye exactamente esa información y deja un documento que describe el presente, que es justamente lo que el código ya hace.</p>
+      <!-- Etiquetas en línea del Word sin rótulo rojo («Importante.», «Error frecuente.», «Criterio de aceptación.»,
+           «Ejercicio desarrollado.», «Situación.», «Procedimiento.»…): párrafo con su negrilla, sin recuadro
+           (arquitecto, 2026-11-25, como gov-u01-irp). -->
+      <p data-reveal><strong>Importante. </strong>Es importante considerar que el registro de decisión no es documentación del sistema sino <strong>memoria del razonamiento</strong>. Esa distinción determina qué merece registrarse. No se registra cómo funciona un componente ―eso pertenece a la descripción arquitectónica, que se trabajará en el tema 2― sino una elección entre alternativas que condiciona la estructura y cuya reversión sería costosa. El criterio operativo que conviene adoptar en el equipo es el siguiente: registre una decisión cuando cambiarla más adelante obligue a modificar varios componentes a la vez, cuando afecte a un atributo de calidad comprometido, o cuando alguien razonable habría elegido distinto. Si ninguna de las tres condiciones se cumple, registrarla agrega ruido y reduce la probabilidad de que el conjunto se lea.</p>
+      <p data-reveal>La práctica de registrar decisiones dejó de ser una recomendación teórica y hoy cuenta con evidencia empírica sobre su adopción real. El siguiente dato permite dimensionar cuán extendida está y, sobre todo, dónde se rompe.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo) · «Dato con evidencia». Icono de la Nota del Word (gráfico de
+           barras). EDITORIAL · el icono mdi concreto. Dos párrafos dentro: la «Fuente:» del Word cierra el bloque. -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:chart-bar"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Dato con evidencia</strong></h4>
+            <p>Buchgeher, Schöberl, Geist, Dorninger, Haindl y Weinreich (2023), en un estudio de minería de repositorios publicado en <em>IEEE Access</em>, analizaron el uso de registros de decisión arquitectónica en proyectos de código abierto alojados en una plataforma de desarrollo colaborativo. El trabajo documenta que la práctica se extendió mucho más allá de sus proponentes iniciales, pero que su aplicación es heterogénea: varían el formato adoptado, la granularidad de lo que se registra y, de manera notoria, la disciplina con que la práctica se sostiene a lo largo del tiempo.</p>
+            <p>La lectura profesional es la que el caso de Andes Travel ilustra: adoptar el formato es trivial, sostener la práctica es lo difícil. Si su organización decide incorporar registros de decisión, defina desde el inicio tres cosas ―quién los escribe, en qué momento del flujo de trabajo y bajo qué criterio se considera que una decisión merece registrarse―, porque sin esas definiciones la práctica se abandona en pocos meses. Ese abandono, dicho sea de paso, es un fenómeno observable y medible, y por eso mismo un candidato razonable a objeto de investigación, como se verá en el tema 3.</p>
+            <p class="ova-destacado__fuente"><strong>Fuente:</strong> Buchgeher et al. (2023).</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Corresponde ahora pasar al procedimiento, porque la diferencia entre un conjunto de registros útil y una carpeta con archivos está en cómo se trabaja. La secuencia que mejor funciona en equipos pequeños ―los que predominan en el ecosistema regional― admite siete pasos.</p>
+
+      <!-- Listado de pasos con tarjetas (catálogo): siete pasos, aunque la pieza es para 2 a 4 (gana el rótulo del Word,
+           como en gov-u01-dcc tema3, arquitecto 2026-11-23). «Paso N» no se muestra; el número lo pone el componente.
+           EDITORIAL · iconos decorativos. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Siete pasos para registrar decisiones en equipos pequeños</strong></h3>
+      <div class="ova-escenas" data-reveal>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">01</span><span class="ova-escena__icono"><iconify-icon icon="mdi:forum-outline"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Identifique la decisión mientras se está discutiendo</strong></h3><p class="ova-escena__texto">No después; el momento de escribir es cuando la tensión está viva y las alternativas siguen sobre la mesa.</p></div>
+        </div>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">02</span><span class="ova-escena__icono"><iconify-icon icon="mdi:text-box-edit-outline"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Redacte el contexto antes de escribir la decisión</strong></h3><p class="ova-escena__texto">Si el contexto solo puede redactarse después, lo que está produciendo es una justificación y no un registro.</p></div>
+        </div>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">03</span><span class="ova-escena__icono"><iconify-icon icon="mdi:call-split"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Enuncie las alternativas consideradas</strong></h3><p class="ova-escena__texto">Con la razón de su descarte; aunque el formato original no las exige como sección propia, pertenecen al contexto y son lo primero que preguntará quien lea el documento dentro de dos años.</p></div>
+        </div>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">04</span><span class="ova-escena__icono"><iconify-icon icon="mdi:pencil-outline"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Escriba la decisión en voz activa</strong></h3><p class="ova-escena__texto">En una o dos frases: «el sistema emitirá el comprobante de forma asíncrona mediante una cola durable», no «se recomienda evaluar el uso de colas».</p></div>
+        </div>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">05</span><span class="ova-escena__icono"><iconify-icon icon="mdi:format-list-group"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Liste las consecuencias en tres grupos</strong></h3><p class="ova-escena__texto">Favorables, desfavorables y neutras; asegúrese de que el grupo desfavorable no esté vacío.</p></div>
+        </div>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">06</span><span class="ova-escena__icono"><iconify-icon icon="mdi:account-eye-outline"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Someta el registro a revisión</strong></h3><p class="ova-escena__texto">Por al menos una persona que no participó en la decisión, cuya tarea es verificar que el texto resulte comprensible para alguien ajeno a la discusión.</p></div>
+        </div>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">07</span><span class="ova-escena__icono"><iconify-icon icon="mdi:lock-check-outline"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Apruébelo, fije su estado y versiónelo</strong></h3><p class="ova-escena__texto">Junto al código; a partir de ese momento el documento es inmutable.</p></div>
+        </div>
+      </div>
+
+      <p data-reveal>Para que usted reconozca el artefacto en su forma concreta y no solo en su descripción, conviene ver un registro completo. Así se vería uno de los que Andes Travel escribió en su primer año.</p>
+
+      <!-- Pestañas verticales (catálogo): «Pestaña N» y «Título del contenido:» no se muestran; el título del contenido
+           encabeza el panel, sin negrilla (en el Word solo va en negrilla la etiqueta), como en gov-u01-irp tema2.
+           En las cinco pestañas el título del contenido repite el rótulo de la pestaña: así viene en el Word.
+           Llamado: «Instrucción:» del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>ADR-0014. Verificar la regla de dependencia mediante pruebas de arquitectura en la integración continua</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs ova-tabs--vertical" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>Estado y contexto</strong></button>
+          <button class="ova-tabs__btn"><strong>Alternativas evaluadas</strong></button>
+          <button class="ova-tabs__btn"><strong>Decisión</strong></button>
+          <button class="ova-tabs__btn"><strong>Consecuencias</strong></button>
+          <button class="ova-tabs__btn"><strong>Verificación</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><h4>Estado y contexto</h4><p><em>Estado:</em> aceptada (03/06/2025). Reemplaza a ADR-0009.</p><p>La arquitectura adoptada en 2024 establece que ningún módulo del dominio puede depender de la infraestructura. Durante el primer semestre de 2025 se detectaron, en revisiones manuales, cuatro violaciones de esa regla, introducidas por dos desarrolladores distintos y descubiertas entre once y treinta y cuatro días después de su incorporación. El equipo creció de seis a catorce personas y la revisión manual del código ya no cubre todos los cambios. Existe una biblioteca de pruebas de arquitectura compatible con la plataforma en uso, sin costo de licencia.</p></div>
+          <div class="ova-tabs__panel"><h4>Alternativas evaluadas</h4><p>Mantener la verificación manual en la revisión de código, descartada porque la evidencia muestra que no detecta las violaciones de manera oportuna y su cobertura depende del revisor asignado; y generar un reporte semanal de dependencias sin bloquear la integración, descartada porque no impide la incorporación del cambio y traslada el costo de corrección a un momento posterior.</p></div>
+          <div class="ova-tabs__panel"><h4>Decisión</h4><p>La construcción del proyecto incluirá una prueba de arquitectura que verifica las dependencias declaradas entre módulos y falla la integración cuando detecta una violación.</p></div>
+          <div class="ova-tabs__panel"><h4>Consecuencias</h4><p>La regla deja de depender del criterio del revisor y las violaciones se detectan en minutos en lugar de semanas; se agrega una dependencia de desarrollo que debe mantenerse actualizada; los cambios legítimos que requieran alterar la estructura de módulos exigirán modificar también la regla, lo que obliga a una decisión consciente y, por tanto, a un registro nuevo; y durante las primeras semanas se prevé fricción, porque existen violaciones preexistentes que deberán resolverse o declararse como excepciones con fecha de vencimiento.</p></div>
+          <div class="ova-tabs__panel"><h4>Verificación</h4><p>La prueba se ejecuta en cada integración y su resultado queda en el historial de construcciones.</p></div>
+        </div>
+      </div>
+
+      <p data-reveal>Observe tres rasgos del texto anterior. El primero es que el contexto aporta <strong>datos</strong> ―cuatro violaciones, entre once y treinta y cuatro días de retraso en la detección, crecimiento del equipo― y no impresiones; un lector futuro podrá evaluar si esas condiciones siguen vigentes. El segundo es que las alternativas descartadas incluyen la razón del descarte, de modo que nadie repetirá la discusión desde cero. El tercero es que las consecuencias enumeran un beneficio y tres costos, uno de ellos operativo y previsible.</p>
+      <p data-reveal>Queda por resolver una pregunta que todo equipo formula al adoptar la práctica: <strong>qué granularidad</strong> conviene. La experiencia sugiere una regla sencilla: un registro por decisión, no por tema. «Estrategia de persistencia» no es una decisión, es un tema, y un documento con ese título terminará acumulando enmiendas y perdiendo la inmutabilidad. «Adoptar un almacenamiento documental para el contexto de Operación de Servicios» sí es una decisión: se toma una vez, se puede aceptar o rechazar, y se puede reemplazar por otra. Si al redactar el título usted necesita una conjunción para nombrar lo decidido, probablemente tiene dos registros.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Para tener en cuenta» (amarillo). Icono de la Nota del Word
+           (carpeta con código). EDITORIAL · el icono mdi concreto. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--alerta">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:folder-pound-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para tener en cuenta</strong></h4>
+            <p>Al incorporar la práctica, tenga en cuenta una condición que decide su continuidad: <strong>el registro debe vivir donde vive el trabajo</strong>. Si los registros se almacenan en una unidad compartida separada del repositorio, la distancia bastará para que dejen de escribirse. Ubicarlos dentro del repositorio, en un directorio propio, con numeración correlativa y con revisión incorporada al mismo flujo con que se revisa el código, elimina la fricción que mata la práctica. Una recomendación adicional, derivada de la experiencia: incorpore al criterio de finalización de las tareas de mayor alcance la pregunta «¿esta tarea tomó alguna decisión que merezca registro?». Formulada como pregunta rutinaria, esa comprobación sostiene la práctica mejor que cualquier política escrita.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>En el contexto peruano, estos registros tienen además un uso que conviene anticipar y que rara vez se menciona en la literatura técnica: sirven como <strong>evidencia ante terceros</strong>. Cuando una organización debe acreditar ante un auditor, un certificador o una autoridad de protección de datos por qué su sistema trata la información de determinada manera, la cadena que usted construyó en la unidad 1 ―necesidad, requisito, atributo de calidad, decisión registrada, verificación― es exactamente el argumento que se presenta. Un equipo que puede mostrar el registro donde consta que el acceso a datos personales se audita porque una norma lo exige, con la fecha en que se decidió y el mecanismo con que se comprueba, responde en minutos; uno que no lo tiene reconstruye durante semanas y sin garantías.</p>
+      <p data-reveal><strong>Error frecuente.</strong> En la adopción de registros de decisión es frecuente encontrar el <strong>registro escrito después de implementar</strong>, redactado cuando la solución ya está en producción y con el único propósito de dejar constancia.</p>
+
+      <!-- Acordeón (catálogo). «Ítem N» no se muestra. Llamado: «Instrucción:» del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Error frecuente: el registro escrito después de implementar</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Despliegue cada sección para conocer su contenido.</p>
+      <div class="ova-acordeon" data-reveal>
+        <div class="ova-acordeon__item is-open">
+          <button class="ova-acordeon__head"><span><strong>Por qué ocurre</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Porque el equipo percibe el registro como una obligación documental y no como un instrumento de decisión, y porque escribir después es más cómodo: ya se sabe qué se hizo.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Consecuencias</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Son dos y ambas vacían la práctica de contenido. La primera es que el contexto se redacta hacia atrás, seleccionando las fuerzas que justifican lo que ya se hizo y omitiendo las que lo cuestionaban; el documento deja de ser un registro y pasa a ser una defensa. La segunda es que las alternativas descartadas desaparecen, porque nadie recuerda con precisión cuáles se consideraron.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Cómo se detecta</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Comparando la fecha del registro con la del cambio en el repositorio: si el registro siempre llega después, la práctica está invertida.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Cómo se corrige</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Moviendo el momento de escritura al inicio, con el estado «propuesta», de modo que el registro sea el insumo de la discusión y no su acta.</p></div></div>
+        </div>
+      </div>
+
+      <p data-reveal>Conviene cerrar este subtema con una comprobación que usted pueda aplicar en su propia organización.</p>
+      <p data-reveal><strong>Criterio de aceptación.</strong> Para verificar que un registro de decisión cumple el estándar esperado, considere los siguientes criterios de aceptación, que deben cumplirse en su totalidad:</p>
+
+      <!-- Lista numerada básica (catálogo): el número lo pone el componente y se ve (el párrafo siguiente remite al «criterio 5») -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Contiene las cinco secciones del formato original, con número correlativo y estado declarado.</li>
+        <li>El título nombra la decisión adoptada y no el problema que la motivó.</li>
+        <li>El contexto enuncia las fuerzas en juego con referencia a requisitos, restricciones o datos, sin anticipar la elección.</li>
+        <li>Se documenta al menos una alternativa evaluada con la razón de su descarte.</li>
+        <li>Las consecuencias incluyen al menos un efecto desfavorable o un costo asumido.</li>
+        <li>El documento es comprensible para un ingeniero que se incorpore al equipo dentro de dos años sin haber participado en la discusión.</li>
+        <li>El registro permanece inmutable una vez aceptado, y todo cambio posterior se expresa mediante un registro nuevo que lo reemplaza.</li>
+      </ol>
+
+      <p data-reveal>Si el criterio 5 no se cumple, la decisión no fue analizada: fue elegida.</p>
+      <p data-reveal><strong>Ejercicio desarrollado. Redactar un ADR que cierre una decisión real.</strong> Esta práctica le permite convertir una discusión técnica en un registro que preserve contexto, decisión y consecuencias. El propósito es aprender a documentar el razonamiento antes de que la decisión se pierda en el código, las conversaciones o la memoria del equipo.</p>
+      <p data-reveal><strong>Situación.</strong> En EPS Qhapaq Yaku el portal se degrada los días de vencimiento. El equipo propone usar caché, pero el registro vigente solo dice «se recomienda evaluar» y no fija un compromiso.</p>
+      <p data-reveal><strong>Procedimiento.</strong></p>
+
+      <!-- Lista numerada básica (catálogo) -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Declare el contexto con el problema arquitectónico significativo.</li>
+        <li>Compare al menos dos alternativas.</li>
+        <li>Registre la decisión adoptada en voz activa.</li>
+        <li>Exponga consecuencias positivas y negativas.</li>
+        <li>Asigne el estado y deje el registro inmutable; si la decisión cambia, cree un nuevo ADR que la sustituya.</li>
+      </ol>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> El documento permite reconstruir por qué se decidió, qué alternativas se descartaron, qué consecuencias se aceptaron y cuál es el estado vigente; no contiene una recomendación abierta presentada como decisión.</p>
+
+      <!-- Botón de ventana modal (catálogo, KIT-006) · «Solución comentada»; sin «Título de la ventana:» en el Word, la
+           ventana lleva el título del botón. «Título del botón:» y «Texto de la ventana:» no se muestran. Las cinco
+           líneas que siguen son viñetas en el Word. Sin negrilla en el botón: en el Word solo la lleva la etiqueta. -->
+      <div class="ova-ventana">
+        <button class="ova-btn ova-btn--outline ova-ventana__boton" data-ova-modal-open="solucion-1-1"><iconify-icon icon="mdi:card-text-outline"></iconify-icon> Solución comentada</button>
+        <div class="ova-modal" id="solucion-1-1"><div class="ova-modal__dialog">
+          <div class="ova-modal__head"><h3>Solución comentada</h3><button class="ova-modal__close" data-ova-modal-close aria-label="Cerrar"><iconify-icon icon="mdi:close"></iconify-icon></button></div>
+          <div class="ova-modal__body">
+            <p>ADR propuesto: evaluar una caché de consulta para el portal de EPS Qhapaq Yaku. Contexto: se informa degradación en días de vencimiento, pero faltan medición de carga, latencia y tolerancia de desactualización.</p>
+            <ul class="ova-vinetas">
+              <li>Compare optimizar las consultas actuales con introducir una caché.</li>
+              <li>Decisión propuesta: medir primero y ensayar una caché únicamente para consultas que toleren desfase; no confirmar pagos ni saldos sobre datos aproximados.</li>
+              <li>Consecuencias: puede reducir carga, pero añade invalidación, monitoreo y riesgo de mostrar datos antiguos.</li>
+              <li>Verificación: comparar latencia y exactitud con el mismo perfil de carga. Estado: propuesta, pendiente de validar umbrales y alcance con negocio.</li>
+              <li>Si se acepta, conserve el razonamiento; si luego cambia, registre la sustitución.</li>
+            </ul>
+          </div>
+          <div class="ova-modal__foot"><button class="ova-btn ova-btn--outline" data-ova-modal-close>Cerrar</button></div>
+        </div></div>
+      </div>
+
+      <p data-reveal>Los registros conservan el porqué de una estructura, pero no impiden que esa estructura se erosione. Para eso hace falta un mecanismo distinto, que verifique de manera continua lo que la decisión prometió. De eso trata el subtema siguiente.</p>
+
+      <section class="ua-seccion" id="tema1-2" data-reveal>
+        <h2 class="ua-seccion__titulo">1.2 <em>Fitness functions</em> y <em>architecture reviews</em></h2>
+      </section>
+
+      <p data-reveal>En el siguiente video se explica qué es una función de aptitud arquitectónica, qué significan las dos palabras que hacen el trabajo en su definición y cómo se clasifican según su alcance, su cadencia y su invocación.</p>
+
+      <!-- Video (catálogo) · Vimeo, enlace del Word. «Leyenda:» no se muestra; sin «Video N.», que el Word no trae.
+           Llamado: «Instrucción:» del Word. EDITORIAL · el title del iframe sale de la leyenda. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://player.vimeo.com/video/1248937265" title="Qué es una función de aptitud arquitectónica" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          Qué es una función de aptitud arquitectónica.
+        </figcaption>
+      </figure>
+
+      <p data-reveal>Esa última categoría merece una aclaración, porque suele malinterpretarse. Admitir funciones de aptitud manuales no es una concesión: existen propiedades arquitectónicas que hoy ninguna herramienta evalúa ―la adecuación del lenguaje ubicuo al negocio, la pertinencia de una frontera de contexto, la legibilidad de una decisión registrada― y renunciar a comprobarlas porque no se automatizan sería peor que comprobarlas con un procedimiento estructurado. Esas comprobaciones manuales son, precisamente, el contenido de las revisiones de arquitectura que se verán al final de este subtema.</p>
+      <p data-reveal>A continuación, se examina cómo se deriva el repertorio para un caso concreto. La operación clave es esta: <strong>toda función de aptitud proviene de un escenario de atributo de calidad o de una decisión registrada</strong>. Si no puede rastrearse a ninguno de los dos, probablemente está midiendo algo que a nadie le importa.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 2, cinco columnas: en celular se desliza (KIT-012). El «Póngase a prueba»
+           remite a «la Tabla 2»: el número se ve. -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 2</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Funciones de aptitud derivadas de decisiones y escenarios del sistema de Andes Travel Perú S.A.C.</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Origen</strong></th><th><strong>Qué protege</strong></th><th><strong>Mecanismo</strong></th><th><strong>Alcance y cadencia</strong></th><th><strong>Consecuencia del incumplimiento</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Decisión sobre arquitectura limpia (unidad 1)</td><td>La regla de dependencia: el dominio no conoce la infraestructura</td><td>Prueba de arquitectura que analiza las importaciones por paquete</td><td>Atómica y disparada en cada integración</td><td>Falla la construcción; el cambio no se integra</td></tr>
+            <tr><td>Decisión de delimitación de contextos (unidad 2)</td><td>Que ningún servicio acceda al almacenamiento de otro</td><td>Verificación de que cada base acepta conexiones de un solo servicio</td><td>Atómica y temporal, semanal</td><td>Alerta al responsable del servicio y ticket de corrección</td></tr>
+            <tr><td>Escenario de desempeño en temporada alta</td><td>Tiempo de respuesta de la consulta de disponibilidad</td><td>Prueba de carga con el perfil histórico, midiendo el percentil 95</td><td>Atómica y disparada antes de cada liberación</td><td>Bloquea la promoción a producción</td></tr>
+            <tr><td>Escenario de recuperabilidad ante caída del operador electrónico</td><td>Que ninguna venta se rechace y todo comprobante se transmita en plazo</td><td>Prueba de contingencia con el servicio externo simulado como no disponible</td><td>Holística y temporal, mensual</td><td>Riesgo registrado y plan de corrección con plazo</td></tr>
+            <tr><td>Decisión sobre auditoría de accesos a datos personales</td><td>Que todo acceso quede registrado con identidad y propósito</td><td>Monitoreo continuo de la proporción de accesos con registro completo</td><td>Atómica y continua</td><td>Alerta inmediata al oficial de datos personales</td></tr>
+            <tr><td>Escenario de modificabilidad de las reglas de tarifa</td><td>Que incorporar un canal no exija modificar archivos existentes</td><td>Revisión estructurada del cambio en la revisión de arquitectura</td><td>Holística y manual, por evento</td><td>Observación registrada y rediseño antes de la liberación</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> La columna de consecuencia es la que distingue una función de aptitud de un indicador: si el incumplimiento no produce una acción definida y con responsable, lo que existe es un reporte.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de Ford et al. (2017) y Bass et al. (2021).</p>
+      </figure>
+
+      <p data-reveal><strong>Importante. </strong>Es necesario considerar que <strong>una comprobación que no puede fallar la construcción, bloquear una liberación o abrir una acción con responsable no es una función de aptitud</strong>. La diferencia es de gobierno, no de técnica. Un panel que muestra la cantidad de violaciones de dependencia informa; una regla que impide integrar el cambio gobierna. La consecuencia práctica de confundirlos aparece a los pocos meses: los paneles se dejan de mirar, las métricas se degradan de manera silenciosa y el equipo descubre el problema cuando ya es costoso. Antes de implementar una comprobación, defina qué ocurre cuando falla y quién es responsable de atenderla; si no puede responder ambas preguntas, todavía no tiene una función de aptitud.</p>
+      <p data-reveal>Un punto que conviene explicitar, porque decide la sostenibilidad de la práctica, es el del <strong>umbral</strong>. Toda función de aptitud necesita un valor de comparación, y ese valor rara vez es evidente. La fuente correcta del umbral es el escenario de calidad acordado con el negocio; cuando ese acuerdo no existe, la alternativa profesional no es inventar una cifra redonda sino medir el comportamiento actual durante un periodo representativo y proponer el umbral a partir de esa medición, declarándolo como línea base sujeta a revisión.</p>
+
+      <!-- Bloque destacado - simple (catálogo) · «Idea clave» -->
+      <div class="ova-destacado ova-destacado--sin-icono" data-reveal>
+        <div>
+          <h4 class="ova-destacado__titulo"><strong>Idea clave</strong></h4>
+          <p>Un umbral inventado produce uno de dos resultados igualmente malos: si es laxo, nunca falla y la comprobación no protege nada; si es estricto, falla siempre y el equipo aprende a ignorarla, que es el peor desenlace posible porque destruye la confianza en el mecanismo completo.</p>
+        </div>
+      </div>
+
+      <p data-reveal>Conviene desarrollar el instrumento con el que se gobierna el conjunto, porque una colección de comprobaciones sin visión de conjunto deja huecos invisibles. Ese instrumento es la <strong>tabla de cobertura</strong>: una matriz que enfrenta, en sus filas, las decisiones registradas y los escenarios de calidad acordados, y en sus columnas, las comprobaciones existentes. Construirla es un ejercicio de dos horas que suele producir tres hallazgos.</p>
+
+      <!-- Tarjetas conectadas - clara (catálogo): «Tarjeta N» no se muestra. EDITORIAL · iconos decorativos
+           (el Word no los pide). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Tres hallazgos de la tabla de cobertura</strong></h3>
+      <div class="ova-tarjetas ova-tarjetas--conectadas ova-tarjetas--claras" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:file-alert-outline"></iconify-icon></div>
+            <h4><strong>Decisiones sin comprobación</strong></h4>
+            <p>El primero es el conjunto de decisiones sin comprobación asociada, entre las cuales interesa especialmente aquellas cuya reversión sería costosa; ese subconjunto define la lista de trabajo pendiente.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:link-variant-off"></iconify-icon></div>
+            <h4><strong>Comprobaciones sin decisión</strong></h4>
+            <p>El segundo es el conjunto de comprobaciones que no responden a ninguna decisión ni escenario, que conviene revisar y, con frecuencia, retirar.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:alert-decagram-outline"></iconify-icon></div>
+            <h4><strong>Verificaciones imposibles</strong></h4>
+            <p>El tercero, menos evidente y más valioso, es la aparición de decisiones cuya verificación resulta imposible con los medios disponibles: descubrirlo es en sí mismo un resultado, porque convierte una promesa incumplible en un riesgo declarado.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Corresponde también decidir la <strong>cadencia</strong> con que cada comprobación se ejecuta, y aquí el criterio profesional es económico más que técnico. La cadencia debe ser proporcional a la velocidad con que la propiedad puede degradarse y al costo de detectarla tarde. Una violación de la regla de dependencia puede introducirse en un solo cambio y su costo de corrección crece con el tiempo, de modo que corresponde verificarla en cada integración. Un tiempo de respuesta se degrada de manera gradual conforme crecen los datos, de modo que una verificación antes de cada liberación resulta suficiente.</p>
+
+      <!-- Bloque destacado - simple (catálogo) · «Idea clave» -->
+      <div class="ova-destacado ova-destacado--sin-icono" data-reveal>
+        <div>
+          <h4 class="ova-destacado__titulo"><strong>Idea clave</strong></h4>
+          <p>La conformidad con una obligación normativa que se audita una vez al año puede comprobarse trimestralmente, siempre que la comprobación quede registrada. Ejecutar todo continuamente parece prudente y no lo es: multiplica el tiempo de construcción, entrena al equipo a esperar y erosiona la utilidad del mecanismo.</p>
+        </div>
+      </div>
+
+      <p data-reveal>Sobre las revisiones de arquitectura conviene añadir una precisión de conducción. La periodicidad que funciona en equipos pequeños no es el calendario fijo sino el <strong>disparo por evento</strong>: se convoca revisión cuando se propone una decisión con alcance arquitectónico, cuando una función de aptitud falla de manera recurrente, cuando ingresa un servicio nuevo o cuando un incidente revela una propiedad que nadie estaba vigilando.</p>
+      <p data-reveal>A ese disparo conviene sumar una revisión de calendario por trimestre, cuyo propósito es distinto: no examinar decisiones puntuales sino revisar la tabla de cobertura, los umbrales vigentes y el estado de los riesgos aceptados. Esa segunda revisión es la que evita que el mecanismo se degrade sin que nadie lo note, y es también la que produce el dato que el tema 3 usará como material de investigación.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Para tener en cuenta» (amarillo). EDITORIAL · icono del
+           título (el Word no lo pide aquí; en el de 1.1 sí). -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--alerta">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para tener en cuenta</strong></h4>
+            <p>Al incorporar funciones de aptitud, tenga en cuenta una asimetría de esfuerzo que conviene anticipar: <strong>es más fácil medir lo irrelevante que lo importante</strong>. La cobertura de pruebas, el número de líneas por método o la cantidad de advertencias del analizador estático se obtienen en minutos y no protegen ninguna decisión arquitectónica; verificar que la regla de dependencia se cumple o que un comprobante se transmite dentro del plazo ante la caída de un tercero cuesta días de trabajo y protege exactamente lo que el diseño prometió. La recomendación es explícita: empiece por las tres o cuatro decisiones cuya erosión resultaría más costosa, aunque comprobarlas sea laborioso, y resista la tentación de poblar el sistema con métricas fáciles que dan sensación de control sin ejercerlo.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Corresponde ahora el segundo mecanismo del subtema. Una <strong>revisión de arquitectura</strong> ―<em>architecture review</em>― es una actividad estructurada en la que un grupo examina decisiones de diseño frente a criterios acordados y produce observaciones registradas. Conviene distinguirla con claridad de la evaluación formal que se estudiará en el tema siguiente: el ATAM es un método de evaluación completo, con participantes externos, agenda de dos fases y salidas formales, que una organización ejecuta en momentos decisivos; la revisión de arquitectura es ligera, interna, frecuente y forma parte del trabajo habitual del equipo. Ambas se complementan y ninguna sustituye a la otra.</p>
+      <p data-reveal>La revisión útil no consiste en que el equipo mire un diagrama y opine. Consiste en recorrer, para cada decisión bajo examen, cuatro preguntas en orden:</p>
+
+      <!-- Lista numerada con icono (catálogo): el número lo pone el componente. Iconos de la Nota del Word
+           (objetivo, caminos, balanza, verificación). EDITORIAL · el icono mdi concreto. -->
+      <ol class="ova-numerada ova-numerada--icono" data-reveal>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">01</span><iconify-icon class="ova-numerada__icono" icon="mdi:target"></iconify-icon></div>
+          <p>Qué requisito o variación la motiva.</p>
+        </li>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">02</span><iconify-icon class="ova-numerada__icono" icon="mdi:directions-fork"></iconify-icon></div>
+          <p>Qué alternativas se consideraron y por qué se descartaron.</p>
+        </li>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">03</span><iconify-icon class="ova-numerada__icono" icon="mdi:scale-balance"></iconify-icon></div>
+          <p>Qué consecuencia desfavorable se asume.</p>
+        </li>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">04</span><iconify-icon class="ova-numerada__icono" icon="mdi:check-decagram-outline"></iconify-icon></div>
+          <p>Cómo se comprobará que la decisión funciona.</p>
+        </li>
+      </ol>
+
+      <p data-reveal>Si alguna de las cuatro no tiene respuesta, la decisión vuelve al autor. Conviene que la conduzca alguien distinto de quien propone, que su duración esté acotada a una hora y que termine con acuerdos escritos: cada observación con responsable y plazo, y cada decisión aprobada con su registro correspondiente. Una revisión sin acta no ocurrió.</p>
+      <p data-reveal><strong>Error frecuente.</strong> En el gobierno de la arquitectura es frecuente encontrar la <strong>función de aptitud emergente</strong>, es decir, la comprobación que nadie decidió incorporar y que apareció como efecto secundario de otra cosa: una prueba de integración que, de paso, verifica un acoplamiento; un panel de monitoreo que alguien configuró para un incidente puntual y quedó activo.</p>
+
+      <!-- Pestañas - línea (catálogo): «Pestaña N» no se muestra. Sin «Vincular imagen» en ninguna pestaña: la pieza
+           pone un icono al lado del texto. Llamado: «Instrucción:» del Word. EDITORIAL · los iconos, decorativos
+           (la serie de «Error frecuente» de gov-u01-irp tema3). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Error frecuente: la función de aptitud emergente</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>Por qué ocurre</strong></button>
+          <button class="ova-tabs__btn"><strong>Consecuencias</strong></button>
+          <button class="ova-tabs__btn"><strong>Cómo se detecta</strong></button>
+          <button class="ova-tabs__btn"><strong>Cómo se corrige</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><div class="ova-tabs__media">
+            <div><p>Porque el gobierno arquitectónico se delega al azar de las urgencias en lugar de derivarse de las decisiones registradas.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:help-circle-outline"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Son dos: se protege lo que casualmente quedó cubierto y se desprotege lo que importa, y cuando la comprobación falla nadie sabe si expresa un problema real o un residuo de una configuración antigua.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-outline"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Inventariando las comprobaciones existentes y preguntando, para cada una, a qué decisión o escenario responde; las que no pueden responder son emergentes.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:magnify"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Construyendo el inventario en sentido inverso: partir de las decisiones registradas y de los escenarios acordados, y verificar cuáles cuentan hoy con una comprobación asociada. El resultado de ese ejercicio ―una tabla de cobertura entre decisiones y comprobaciones― suele revelar que las decisiones más costosas de revertir son justamente las que nadie vigila.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:wrench-outline"></iconify-icon></div>
+          </div></div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> Para verificar que el mecanismo de aseguramiento de un sistema cumple el estándar esperado, considere los siguientes criterios de aceptación:</p>
+
+      <!-- Lista numerada básica (catálogo): el párrafo siguiente remite al «criterio 6» -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Cada función de aptitud se rastrea a una decisión registrada o a un escenario de atributo de calidad acordado.</li>
+        <li>Cada una declara su umbral, la fuente de ese umbral y la fecha de su última revisión.</li>
+        <li>Cada una declara la consecuencia de su incumplimiento y el responsable de atenderla.</li>
+        <li>Al menos las decisiones cuya reversión resultaría más costosa cuentan con una comprobación asociada, y esa cobertura está registrada en una tabla.</li>
+        <li>Las revisiones de arquitectura se realizan con periodicidad definida, las conduce alguien distinto de quien propone y terminan con observaciones que tienen responsable y plazo.</li>
+        <li>Existe evidencia de que al menos una comprobación efectivamente bloqueó un cambio o abrió una acción durante el último trimestre.</li>
+      </ol>
+
+      <!-- «Profundización conceptual.» va aquí como etiqueta en línea: el Word no le pone rótulo rojo (en 1.1 sí). -->
+      <p data-reveal>Si el criterio 6 no se cumple, el mecanismo puede estar bien diseñado y no estar operando.</p>
+      <p data-reveal><strong>Profundización conceptual.</strong> Una <em>fitness function</em> no es una métrica aislada ni un tablero de observabilidad. Es un mecanismo verificable que traduce una propiedad arquitectónica en una comprobación repetible y con una condición de cumplimiento explícita. La diferencia es importante: una métrica puede describir que algo ocurrió; una función de aptitud debe permitir determinar si una decisión arquitectónica se está conservando y qué sucede cuando deja de cumplirse.</p>
+      <p data-reveal><strong>Ejercicio desarrollado. Convertir un atributo de calidad en una <em>fitness function</em>.</strong> Este ejercicio conecta una decisión arquitectónica con una comprobación objetiva y repetible. Usted practicará cómo transformar una propiedad de calidad en una condición observable, definir su umbral y establecer qué evidencia y qué acción deben producirse cuando la regla se cumple o se incumple.</p>
+      <p data-reveal><strong>Situación.</strong> El equipo quiere evitar que nuevos módulos violen la regla arquitectónica de dependencia definida en la unidad 1. La organización integra cambios diariamente.</p>
+      <p data-reveal><strong>Procedimiento.</strong></p>
+
+      <!-- Lista numerada básica (catálogo) -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Exprese el atributo como propiedad observable.</li>
+        <li>Seleccione una métrica automática.</li>
+        <li>Defina umbral y frecuencia.</li>
+        <li>Determine qué ocurre cuando se incumple.</li>
+        <li>Asigne responsable y evidencie el resultado en la cadena de integración.</li>
+      </ol>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> La función produce un resultado reproducible, tiene umbral o condición explícita, corre con una cadencia definida y su incumplimiento genera una consecuencia verificable; una métrica sin acción no se considera suficiente.</p>
+
+      <!-- Botón de ventana modal (catálogo, KIT-006) · «Solución comentada», igual que el de 1.1 -->
+      <div class="ova-ventana">
+        <button class="ova-btn ova-btn--outline ova-ventana__boton" data-ova-modal-open="solucion-1-2"><iconify-icon icon="mdi:card-text-outline"></iconify-icon> Solución comentada</button>
+        <div class="ova-modal" id="solucion-1-2"><div class="ova-modal__dialog">
+          <div class="ova-modal__head"><h3>Solución comentada</h3><button class="ova-modal__close" data-ova-modal-close aria-label="Cerrar"><iconify-icon icon="mdi:close"></iconify-icon></button></div>
+          <div class="ova-modal__body">
+            <p>Propiedad: los paquetes de dominio no importan infraestructura ni sus tipos.</p>
+            <ul class="ova-vinetas">
+              <li>Comprobación: analizar dependencias de código en cada integración, con condición de cumplimiento de cero enlaces prohibidos.</li>
+              <li>Responsable: quien mantiene la regla; cada violación identifica origen y destino.</li>
+              <li>Si falla, bloquee la integración en este ejercicio y solicite corregir o tramitar una excepción documentada, con alcance y vigencia.</li>
+              <li>Prueba del mecanismo: una versión sin enlace prohibido pasa; una copia de prueba con una importación prohibida falla.</li>
+              <li>Conserve ambos resultados y la versión de la regla; una ejecución sin violaciones también es evidencia de operación.</li>
+            </ul>
+          </div>
+          <div class="ova-modal__foot"><button class="ova-btn ova-btn--outline" data-ova-modal-close>Cerrar</button></div>
+        </div></div>
+      </div>
+
+      <p data-reveal>Este recurso presenta cómo demostrar de forma observable que una arquitectura satisface requisitos no funcionales. Se integra como puente entre los registros de decisión, las funciones de aptitud y la evaluación.</p>
+
+      <!-- Video (catálogo) · Wikimedia Commons, enlace del Word (https://commons.wikimedia.org/wiki/File:DotScale_2018_-_Julio_Faerman_-_Demonstrating_your_Architecture.webm),
+           incrustado con el reproductor de Commons (?embedplayer=yes; arquitecto, 2026-11-29), mismo marco que el de
+           Vimeo. «Instrucción:» y «Leyenda:» no se muestran. EDITORIAL · el title del iframe sale del título de la leyenda. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://commons.wikimedia.org/wiki/File:DotScale_2018_-_Julio_Faerman_-_Demonstrating_your_Architecture.webm?embedplayer=yes" title="Demonstrating your Architecture" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Fuente:</strong> dotconferences. (2018). <em>Demonstrating your Architecture</em> [video]. Wikimedia Commons.
+        </figcaption>
+      </figure>
+
+      <p data-reveal><strong>Alternativa textual en español.</strong> Demostrar una propiedad exige definir condiciones de prueba, resultado esperado y evidencia. En Andes Travel, seleccione una decisión y explique qué medición o revisión permitiría contrastarla. Distinga datos observados de umbrales propuestos. Una comprobación de código puede proteger dependencias; una prueba de carga puede evaluar latencia; una revisión estructurada puede valorar la coherencia del lenguaje. Compare el alcance y costo de cada mecanismo, y declare qué haría si el resultado contradice lo esperado.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Para reflexionar» (dorado). EDITORIAL · icono del título. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--reflexion">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:head-question-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para reflexionar</strong></h4>
+            <p>¿Qué evidencia permitiría demostrar, y no solo afirmar, que una decisión arquitectónica satisface el atributo de calidad prioritario?</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Después de visualizar el recurso, contraste la idea presentada con el caso de la unidad y registre una decisión, una condición de uso y un riesgo que deba verificarse antes de adoptarla.</p>
+      <p data-reveal>Antes de avanzar al tema siguiente, ponga a prueba el criterio que acaba de construir con una decisión que no admite respuesta automática.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo) · «Póngase a prueba». Icono de la Nota del Word (destornillador).
+           Solo el párrafo que sigue al título va en el recuadro; el caso va fuera, como en el Word. -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:screwdriver"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Póngase a prueba</strong></h4>
+            <p>A continuación, analice una situación en la que deberá aplicar los criterios de registro de decisiones y de diseño de funciones de aptitud para tomar una decisión de gobierno.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>En Andes Travel, el equipo debe reactivar la práctica abandonada. Dispone de veintidós registros de decisión escritos hace más de un año, tres servicios nuevos sin verificación de conformidad, un presupuesto que admite dos semanas de trabajo de una persona y un equipo que percibe estas prácticas como burocracia. Con esa información, determine:</p>
+
+      <!-- Lista numerada básica (catálogo) -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Qué haría primero con los veintidós registros existentes, considerando que varios describen decisiones que ya fueron superadas por la evolución del sistema.</li>
+        <li>Cuáles serían las tres primeras funciones de aptitud que implementaría y con qué criterio las priorizó.</li>
+        <li>Qué umbral fijaría para cada una y de dónde lo obtendría, sabiendo que no existen escenarios de calidad acordados para los servicios nuevos.</li>
+        <li>Qué argumento presentaría al equipo para que la práctica no se perciba como burocracia, apoyándose en un costo concreto que estas comprobaciones evitan.</li>
+      </ol>
+
+      <p data-reveal>Contraste su respuesta con la Tabla 2 y con los criterios de aceptación de este tema antes de continuar.</p>
+      <p data-reveal>Usted ya dispone de los mecanismos internos con los que una organización gobierna su arquitectura. Falta el instrumental con el que la disciplina la evalúa y la describe de manera reconocible fuera de la organización, que es lo que permitirá, en el tema final, situar su problema de investigación en un marco compartido.</p>
+      <p data-reveal>Compruebe lo aprendido en este tema con la siguiente actividad.</p>
+
+      <!-- Relacionar (catálogo): va al final, en el orden del Word. Llamado: «Instrucción:» del Word. La raya «—» que
+           separa cada par en el Word no se muestra. La letra la pone el componente; la segunda columna va en otro orden
+           para que el ejercicio no quede resuelto. Sin «Acierto:» ni «Error:» en el Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Secciones de un registro de decisión arquitectónica</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en un elemento y después en el que le corresponde. La letra de la izquierda aparecerá en la tarjeta que usted una. Para cambiar una unión, vuelva a hacer clic en uno de los dos elementos.</p>
+      <div class="ova-empar" data-reveal>
+        <div class="ova-empar__col">
+          <button class="ova-empar__item" data-ova-match="A">Título</button>
+          <button class="ova-empar__item" data-ova-match="B">Estado</button>
+          <button class="ova-empar__item" data-ova-match="C">Contexto</button>
+          <button class="ova-empar__item" data-ova-match="D">Decisión</button>
+          <button class="ova-empar__item" data-ova-match="E">Consecuencias</button>
+        </div>
+        <div class="ova-empar__col">
+          <button class="ova-empar__item" data-ova-match="C">Fuerzas en juego: requisitos, restricciones, datos y tensiones existentes al momento de decidir.</button>
+          <button class="ova-empar__item" data-ova-match="A">Frase corta que nombra la decisión, precedida del número correlativo.</button>
+          <button class="ova-empar__item" data-ova-match="E">Lo que resulta de la decisión: lo favorable, lo desfavorable y lo neutro.</button>
+          <button class="ova-empar__item" data-ova-match="B">Propuesta, aceptada, obsoleta o reemplazada por otro registro.</button>
+          <button class="ova-empar__item" data-ova-match="D">Lo que se decidió, en voz activa y en una o dos frases.</button>
+        </div>
+      </div>
+
+<!-- ova:extras -->
+<style>
+  /* Estilo propio de esta pantalla (andina/gov-u03-aca · tema1). No toca el motor ni la piel. */
+/* Nota y Fuente de las tablas sin cursiva (pedido del cliente, 2026-11-23; el Word no las trae en cursiva) hasta KIT-022 #9 */
+.ova-apa-tabla__nota, .ova-apa-tabla__fuente { font-style: normal; }
+  /* Bloque destacado - simple (sin icono): a 40 px del párrafo anterior y, en celular, a una columna (caía en la
+     columna de 36 px del icono); la regla de gov-u01-dcc tema1 (arquitecto, 2026-11-22). */
+  .ova-destacado--sin-icono { margin-top: 40px; }
+  @media (max-width: 720px) {
+    .ova-destacado--sin-icono { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* La lupa de la ilustración, en celular, fuera de la esquina del dibujo (como gov-u01-irp). */
+  @media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
+</style>

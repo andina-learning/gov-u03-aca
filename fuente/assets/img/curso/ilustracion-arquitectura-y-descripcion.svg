@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img"
+     aria-label="A la izquierda, una hoja con un diagrama de tres cajas unidas por líneas y, en una esquina, el contorno punteado de una caja que no está. A la derecha, el sistema: las mismas tres cajas y una cuarta, amarilla, unida a las demás, que en la hoja no aparece. Debajo, los rótulos: descripción arquitectónica y arquitectura.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · gov-u03-aca · tema 2 (cuerpo · 2.2)
+       Concepto (DI, P547): «una descripción puede estar desactualizada, es decir, expresar una arquitectura que el
+       sistema ya no tiene».
+       Rótulos literales: «la arquitectura […] no es lo mismo que la descripción arquitectónica» (P547).
+       No dibuja la norma, arc42 ni C4 ni su correspondencia (Figura 1 del diseñador). Guion en insumos/ILUSTRACIONES.md.
+       Único amarillo: la caja que el sistema tiene y la descripción no. Punteado = lo que falta (código de la familia). -->
+  <defs>
+    <linearGradient id="ilu-arquitectura-y-descripcion-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <clipPath id="ilu-arquitectura-y-descripcion-corte"><rect width="1200" height="400" rx="18"/></clipPath>
+    <filter id="ilu-arquitectura-y-descripcion-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#ilu-arquitectura-y-descripcion-corte)">
+    <rect width="1200" height="400" fill="url(#ilu-arquitectura-y-descripcion-fondo)"/>
+    <circle cx="600" cy="130" r="220" fill="#FFFFFF" opacity=".5"/>
+
+    <!-- Los dos objetos, acercados al centro: en celular la ampliación abre centrada y debe mostrar algo de los dos -->
+    <g transform="translate(90 0)">
+    <!-- ══ La descripción arquitectónica: el producto de trabajo ══ -->
+    <g transform="rotate(-3 300 180)">
+      <rect x="150" y="40" width="300" height="280" rx="12" fill="#FFFFFF" filter="url(#ilu-arquitectura-y-descripcion-sombra)"/>
+      <path d="M410 40H438Q450 40 450 52V80Z" fill="#E8EDF5"/>
+      <g fill="#132B41" opacity=".35">
+        <rect x="178" y="64" width="120" height="8" rx="4"/>
+        <rect x="178" y="82" width="76" height="8" rx="4"/>
+      </g>
+      <g fill="#E8EDF5" stroke="#00417B" stroke-width="2.5">
+        <rect x="184" y="124" width="66" height="38" rx="7"/>
+        <rect x="290" y="124" width="66" height="38" rx="7"/>
+        <rect x="184" y="212" width="66" height="38" rx="7"/>
+      </g>
+      <g fill="none" stroke="#00417B" stroke-width="3" stroke-linecap="round">
+        <line x1="250" y1="143" x2="290" y2="143"/>
+        <line x1="217" y1="162" x2="217" y2="212"/>
+      </g>
+      <!-- lo que la hoja no trae -->
+      <rect x="290" y="212" width="66" height="38" rx="7" fill="none" stroke="#3A93D0" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+      <g fill="#132B41" opacity=".25">
+        <rect x="178" y="278" width="150" height="7" rx="3.5"/>
+        <rect x="178" y="294" width="104" height="7" rx="3.5"/>
+      </g>
+    </g>
+    </g>
+
+    <g transform="translate(-90 0)">
+    <!-- ══ La arquitectura: lo que el sistema tiene hoy ══ -->
+    <g filter="url(#ilu-arquitectura-y-descripcion-sombra)">
+      <rect x="690" y="70" width="130" height="76" rx="13" fill="#00417B"/>
+      <rect x="900" y="70" width="130" height="76" rx="13" fill="#3A93D0"/>
+      <rect x="690" y="226" width="130" height="76" rx="13" fill="#1C4578"/>
+    </g>
+    <g fill="none" stroke="#00417B" stroke-width="5" stroke-linecap="round">
+      <line x1="820" y1="108" x2="900" y2="108"/>
+      <line x1="755" y1="146" x2="755" y2="226"/>
+      <line x1="965" y1="146" x2="965" y2="226"/>
+      <line x1="820" y1="264" x2="900" y2="264"/>
+    </g>
+    <g fill="#FFFFFF" opacity=".55">
+      <rect x="710" y="90" width="56" height="8" rx="4"/><rect x="920" y="90" width="56" height="8" rx="4"/><rect x="710" y="246" width="56" height="8" rx="4"/>
+    </g>
+    <!-- ÚNICO AMARILLO: la caja que el sistema tiene y la descripción no -->
+    <rect x="900" y="226" width="130" height="76" rx="13" fill="#F0B443" filter="url(#ilu-arquitectura-y-descripcion-sombra)"/>
+    <rect x="920" y="246" width="56" height="8" rx="4" fill="#132B41" opacity=".4"/>
+
+    </g>
+    <!-- ══ Los rótulos: las palabras del párrafo ══ -->
+    <g font-family="Manrope, system-ui, sans-serif" font-size="17" font-weight="600" fill="#132B41" text-anchor="middle">
+      <text x="390" y="368">descripción arquitectónica</text>
+      <text x="770" y="368">arquitectura</text>
+    </g>
+  </g>
+</svg>
